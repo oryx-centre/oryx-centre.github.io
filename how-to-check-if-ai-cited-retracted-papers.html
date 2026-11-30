@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9QG5K306F0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9QG5K306F0');
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to check if AI cited retracted papers — Oryx</title>
+<link rel="canonical" href="https://oryxai.in/how-to-check-if-ai-cited-retracted-papers.html.html">
+<link rel="icon" type="image/png" href="/favicon-mark.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://oryxai.in/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oryx Centre for Strategic Futures — Research you can audit.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="AI models cite papers that were retracted after their training data was collected — and say nothing about it. Check every AI-cited paper's status before you submit.">
+<meta property="og:title" content="How to check if AI cited retracted papers | Oryx Centre for Strategic Futures">
+<meta property="og:description" content="AI models cite papers that were retracted after their training data was collected — and say nothing about it. Check every AI-cited paper's status before you submit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oryxai.in/how-to-check-if-ai-cited-retracted-papers.html.html">
+<meta property="og:site_name" content="Oryx Centre for Strategic Futures">
+<meta name="twitter:title" content="How to check if AI cited retracted papers | Oryx Centre for Strategic Futures">
+<meta name="twitter:description" content="AI models cite papers that were retracted after their training data was collected — and say nothing about it. Check every AI-cited paper's status before you submit.">
+<meta name="twitter:image" content="https://oryxai.in/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+    :root{
+      --paper:#FAF8F2; --white:#FFFFFF; --navy:#0A2240; --navy2:#071A30; --navy3:#12325E;
+      --gold:#C9A227; --gold2:#8A6D10; --ink:#16233C; --mut:#52607A;
+      --line:rgba(10,34,64,.16); --line2:rgba(10,34,64,.10);
+      --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+      --sans:'Public Sans',Helvetica,Arial,sans-serif;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+    .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+    a{color:inherit;text-decoration:none}
+    .eyebrow{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
+    .eyebrow:before{content:"";display:inline-block;width:28px;height:2px;background:var(--gold);vertical-align:middle;margin-right:12px}
+    .small{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+    .accent{color:var(--gold2);font-style:italic}
+    .rule-double{height:5px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+  
+    /* HEADER: navy utility strip + white masthead, White House style */
+    header.site{position:fixed;top:0;left:0;right:0;z-index:50}
+    .strip{background:var(--navy2);color:#C7D0DE;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+    .strip-in{display:flex;justify-content:space-between;gap:16px;align-items:center;height:36px}
+    .strip-in a:hover{color:#fff}
+    .masthead{background:rgba(250,248,242,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .nav-in{display:flex;align-items:center;justify-content:space-between;height:74px}
+    .brand{display:flex;align-items:center;gap:13px;font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:.06em;color:var(--navy)}
+    .brand small{display:block;font-family:var(--sans);font-size:9px;font-weight:700;letter-spacing:.30em;color:var(--gold2)}
+    .brand svg{display:block;flex:0 0 auto}
+    .nav-links{display:flex;gap:36px}
+    .nav-links a{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);position:relative;transition:color .3s}
+    .nav-links a:after{content:"";position:absolute;left:0;bottom:-8px;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s}
+    .nav-links a:hover{color:var(--gold2)}
+    .nav-links a:hover:after{transform:scaleX(1)}
+    .btn{display:inline-block;background:var(--navy);color:#fff;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:15px 26px;border:1px solid var(--navy);transition:transform .3s,box-shadow .3s,background .3s}
+    .btn:hover{background:var(--navy3);transform:translateY(-2px);box-shadow:0 12px 28px -12px rgba(10,34,64,.45)}
+    .btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+    .btn.ghost:hover{background:var(--navy);color:#fff}
+    .btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+    .btn.gold:hover{background:#D9B83C}
+    @media(max-width:900px){.nav-links{display:none}.strip-in span:last-child{display:none}}
+  /* LAYOUT FIX 17 Nov 2026 — masthead stays on one line; long links may break */
+  .brand{flex-shrink:0}
+  .brand span{white-space:nowrap}
+  .nav-links{gap:16px}
+  .nav-links a{white-space:nowrap}
+  .nav-in .btn{white-space:nowrap;flex-shrink:0;padding:13px 18px}
+  a{overflow-wrap:anywhere}
+  @media(max-width:1280px){.brand{font-size:20px}.nav-links a{font-size:11px}}
+  @media(max-width:1150px){.nav-links{display:none}}
+  @media(max-width:560px){.brand{font-size:18px}.masthead .wrap{padding:0 12px}.nav-in .btn{padding:11px 12px;font-size:11px}}
+  @media(max-width:380px){.brand{font-size:16px}.brand svg{width:24px;height:24px}.nav-in .btn{padding:10px 10px;font-size:10px}}
+  @media(max-width:340px){.masthead .wrap{padding:0 8px}.brand{font-size:13px;letter-spacing:.02em;gap:8px}.nav-in .btn{padding:10px 8px}}
+  
+    /* HERO */
+    .hero{padding:48px 0 96px;position:relative;overflow:hidden}
+    .hero:before{content:"";position:absolute;top:-20%;right:-10%;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,.16),transparent 65%);filter:blur(60px);pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;position:relative}
+    @media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+    h1{font-family:var(--serif);font-size:clamp(2.9rem,5.8vw,5rem);line-height:1.04;font-weight:600;letter-spacing:-.01em;color:var(--navy)}
+    .hero p.sub{color:var(--mut);font-size:19px;max-width:540px;margin:30px 0 38px;line-height:1.7}
+    .hero-cta{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+    .textlink{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:3px;transition:color .3s}
+    .textlink:hover{color:var(--gold2)}
+    .orbit{position:relative;aspect-ratio:1/1;max-width:520px;margin:0 auto;width:100%}
+    .orbit .glow{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(10,34,64,.10),rgba(201,162,39,.08) 55%,transparent 72%)}
+    .orbit svg{position:absolute;inset:0;width:100%;height:100%}
+    .orbit .tag{position:absolute;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--navy);text-transform:uppercase;line-height:1.7}
+    .orbit .tag span{color:var(--gold2)}
+    .hero-meta{margin-top:96px;border-top:1px solid var(--line);padding-top:22px;display:flex;gap:18px;align-items:center;position:relative}
+    .hero-meta .rule{flex:0 0 120px;height:1px;background:var(--gold)}
+  
+    /* BANDS + SECTIONS */
+    .band{background:var(--navy);color:#EDF0F5}
+    .band .eyebrow{color:var(--gold)}
+    .statement{padding:120px 0}
+    .statement h2{font-family:var(--serif);font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.15;font-weight:600;max-width:980px}
+    section{padding:120px 0}
+    .sec-head{margin-bottom:60px}
+    .sec-head h2{font-family:var(--serif);font-size:clamp(2.2rem,4.4vw,3.5rem);line-height:1.08;font-weight:600;color:var(--navy);margin-top:18px}
+    .sec-head p{color:var(--mut);font-size:18px;max-width:660px;margin-top:20px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    @media(max-width:900px){.cards{grid-template-columns:1fr}}
+    .card{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--gold);padding:36px 30px 42px;position:relative;transition:transform .45s cubic-bezier(.22,.61,.36,1),box-shadow .45s,border-color .45s}
+    .card:hover{transform:translateY(-6px);box-shadow:0 24px 48px -24px rgba(10,34,64,.28);border-color:rgba(10,34,64,.28)}
+    .card .num{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--gold2);margin-bottom:52px}
+    .card h3{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--navy);margin-bottom:14px;line-height:1.25}
+    .card p{color:var(--mut);font-size:16px}
+  
+    /* FRAMEWORK */
+    .sys-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+    @media(max-width:900px){.sys-grid{grid-template-columns:1fr}}
+    .diagram{border:1px solid var(--line);background:var(--white);padding:34px;position:relative;transition:transform .45s,box-shadow .45s}
+    .diagram:hover{transform:translateY(-4px);box-shadow:0 24px 48px -24px rgba(10,34,64,.25)}
+    .diagram .cap{display:flex;justify-content:space-between;margin-top:18px}
+    .steps{border-top:1px solid var(--line)}
+    .step{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:24px 18px;border-bottom:1px solid var(--line);align-items:baseline;transition:background .3s,transform .3s}
+    .step:hover{transform:translateX(6px)}
+    .step .n{font-size:13px;font-weight:700;color:var(--gold2);letter-spacing:.1em}
+    .step h3{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--navy);margin-bottom:6px}
+    .step p{color:var(--mut);font-size:15.5px}
+    .step.active{background:rgba(10,34,64,.05);border-left:3px solid var(--gold)}
+    .step.active .n{color:var(--gold2)}
+  
+    /* PAPER — official document frame */
+    .paper-panel{border:1px solid var(--line);background:var(--white);padding:52px;box-shadow:0 0 0 6px var(--paper),0 0 0 7px var(--line);transition:transform .45s,box-shadow .45s}
+    @media(max-width:700px){.paper-panel{padding:32px 24px}}
+    .paper-panel .title{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.25;font-weight:600;color:var(--navy);max-width:820px}
+    .paper-panel p{color:var(--mut);font-size:17px;max-width:780px}
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 36px}
+    .chip{font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--navy);border:1px solid rgba(10,34,64,.30);border-radius:999px;padding:8px 14px;transition:transform .3s,border-color .3s,background .3s}
+    .chip:hover{transform:translateY(-2px);border-color:var(--gold);background:rgba(201,162,39,.08)}
+  
+    /* PHILOSOPHY */
+    .philosophy{position:relative;overflow:hidden}
+    .watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--serif);font-size:clamp(6rem,19vw,17rem);font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.05);white-space:nowrap;pointer-events:none;line-height:1}
+    .philosophy h2{font-family:var(--serif);font-size:clamp(2.2rem,4.4vw,3.5rem);line-height:1.1;font-weight:600;position:relative}
+    .philosophy p{color:#C7D0DE;font-size:18px;max-width:720px;margin-top:26px;position:relative}
+    .cols3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:90px;position:relative}
+    @media(max-width:900px){.cols3{grid-template-columns:1fr}}
+    .col3{padding:6px 34px 6px 30px;border-left:1px solid rgba(255,255,255,.18)}
+    .col3 h3{font-family:var(--serif);font-size:22px;font-weight:600;margin:16px 0 12px}
+    .col3 p{color:#C7D0DE;font-size:16px;margin:0 0 18px}
+    .col3 .textlink{color:#fff}
+  
+    /* BOOK */
+    .book{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+    @media(max-width:900px){.book{grid-template-columns:1fr}}
+    .book-cover{border:1px solid var(--line);border-top:3px solid var(--gold);background:var(--white);padding:52px 40px;position:relative;transition:transform .45s,box-shadow .45s}
+    .book-cover:hover{transform:translateY(-4px);box-shadow:0 24px 48px -24px rgba(10,34,64,.25)}
+    .book-cover .bt{font-family:var(--serif);font-size:30px;line-height:1.25;font-weight:600;color:var(--navy)}
+    .book h2{font-family:var(--serif);font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.12;font-weight:600;color:var(--navy)}
+    .book p{color:var(--mut);font-size:17px;margin-top:20px}
+  
+    /* FOUNDERS */
+    .founder-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    @media(max-width:900px){.founder-cards{grid-template-columns:1fr}}
+    .fcard{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--gold);padding:42px 38px 46px;position:relative;transition:transform .45s,box-shadow .45s}
+    .fcard:hover{transform:translateY(-6px);box-shadow:0 24px 48px -24px rgba(10,34,64,.28)}
+    .medallion{width:92px;height:92px;border-radius:50%;border:1px solid var(--navy);display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:30px;background:radial-gradient(circle at 50% 42%,rgba(201,162,39,.18),rgba(10,34,64,.04) 68%)}
+    .medallion:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid var(--gold)}
+    .medallion span{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.05em;color:var(--navy)}
+    .fcard h3{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--navy)}
+    .fcard h3 span{color:var(--gold2)}
+    .fcard .role{margin:6px 0 14px}
+    .fcard p{color:var(--mut);font-size:16.5px}
+    .fcard .flink{margin-top:20px}
+  
+    /* CTA + FOOTER */
+    .cta{text-align:center;padding:140px 0 120px;position:relative}
+    .cta h2{font-family:var(--serif);font-size:clamp(2.4rem,5.2vw,4.2rem);line-height:1.08;font-weight:600;margin:24px 0 44px}
+    footer{background:var(--navy2);color:#C7D0DE;position:relative;overflow:hidden}
+    .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding:56px 0 20px}
+    @media(max-width:900px){.foot-grid{grid-template-columns:1fr}}
+    .foot-grid h3{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+    .foot-grid a{display:block;margin-bottom:10px;font-size:15px}
+    .foot-grid a:hover{color:#fff}
+    .foot-mark{font-family:var(--serif);font-size:clamp(4.6rem,15.5vw,13.5rem);font-weight:700;line-height:.95;color:rgba(255,255,255,.05);letter-spacing:.04em;white-space:nowrap;text-align:center;padding:10px 0 0}
+    .foot-bar{border-top:1px solid rgba(255,255,255,.14);padding:22px 0 30px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+    .foot-bar .small{color:#8B96A9}
+  
+    /* ============ ANIMATION LAYER ============ */
+    .progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:60;background:linear-gradient(90deg,#C9A227,#D9B83C,#C9A227);transform-origin:0 50%;transform:scaleX(0)}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    .hero .eyebrow{animation:fadeUp .55s cubic-bezier(.22,.61,.36,1) both}
+    .hero h1{animation:fadeUp .55s .06s cubic-bezier(.22,.61,.36,1) both}
+    .hero p.sub{animation:fadeUp .55s .12s cubic-bezier(.22,.61,.36,1) both}
+    .hero-cta{animation:fadeUp .55s .18s cubic-bezier(.22,.61,.36,1) both}
+    .hero-meta{animation:fadeIn .7s .3s both}
+    .orbit{animation:fadeIn .7s .15s both}
+    @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-60px,40px) scale(1.12)}}
+    @keyframes orbitSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+    .orbit svg{animation:orbitSpin 120s linear infinite}
+    @keyframes glowPulse{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+    .orbit .glow{animation:glowPulse 7s ease-in-out infinite}
+    @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .orbit .tag{animation:floaty 6s ease-in-out infinite}
+    .orbit .tag:last-child{animation-delay:2.5s}
+    .js .rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.61,.36,1)}
+    .js .rv.in{opacity:1;transform:none}
+    @keyframes ruleDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    .hero-meta .rule{transform-origin:0 50%;animation:ruleDraw .8s .4s both}
+    @keyframes markBreathe{0%,100%{opacity:1}50%{opacity:.75}}
+    .watermark{animation:markBreathe 9s ease-in-out infinite}
+  
+  .skip{position:absolute;left:-9999px;top:0;background:var(--navy,#0A2240);color:#fff;padding:12px 18px;z-index:100;font-size:13px;font-weight:700}
+  .skip:focus{left:16px;top:16px}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #C9A227;outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){
+      *,*:before,*:after{animation:none!important;transition:none!important}
+      .js .rv{opacity:1;transform:none}
+      .progress{display:none}
+    }
+    /* ENQUIRY FORM */
+    .enquiry-form{max-width:720px}
+    .enquiry-form label{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin:22px 0 8px}
+    .enquiry-form input,.enquiry-form select,.enquiry-form textarea{width:100%;font-family:var(--sans);font-size:16px;color:var(--ink);background:var(--white);border:1px solid var(--line);padding:13px 16px}
+    .enquiry-form textarea{min-height:130px;resize:vertical}
+    .enquiry-form input:focus,.enquiry-form select:focus,.enquiry-form textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+    .enquiry-form .form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    @media(max-width:700px){.enquiry-form .form-row{grid-template-columns:1fr}}
+    .enquiry-form button{cursor:pointer;font-family:var(--sans)}
+    .enquiry-note{color:var(--mut);font-size:15px;margin-top:18px}
+    /* GUIDE ARTICLE */
+    .guide h2{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.2;font-weight:600;color:var(--navy);margin:54px 0 18px;max-width:820px}
+    .guide h2:first-child{margin-top:0}
+    .guide p{margin:0 0 20px}
+    .guide ul,.guide ol{margin:0 0 26px 26px;color:var(--mut);font-size:17px;max-width:780px}
+    .guide li{margin-bottom:10px;line-height:1.65}
+    .guide li::marker{color:var(--gold2);font-weight:700}
+    .guide strong{color:var(--ink)}
+    .guide hr{border:none;border-top:1px solid var(--line);margin:46px 0}
+    .guide p.fine{font-size:15px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"How to check if AI cited retracted papers","url":"https://oryxai.in/how-to-check-if-ai-cited-retracted-papers.html.html","isPartOf":{"@type":"WebSite","name":"Oryx Centre for Strategic Futures","url":"https://oryxai.in/"}}
+</script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://oryxai.in/"},
+{"@type":"ListItem","position":2,"name":"Guides","item":"https://oryxai.in/guides.html"},
+{"@type":"ListItem","position":3,"name":"How to check if AI cited retracted papers"}
+]}
+</script>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="strip">
+    <div class="wrap strip-in">
+      <span>Noida, India &middot; Est. 2026</span>
+      <span><a href="mailto:amartya@oryxai.in">amartya@oryxai.in</a></span>
+    </div>
+  </div>
+  <div class="masthead">
+    <div class="wrap nav-in">
+      <a class="brand" href="#top" aria-label="Oryx Centre for Strategic Futures">
+        <svg width="30" height="30" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <circle cx="13" cy="13" r="3.2" fill="#C9A227"/>
+          <ellipse cx="13" cy="13" rx="11" ry="4.6" stroke="#0A2240" stroke-width="1.3" transform="rotate(-24 13 13)"/>
+          <ellipse cx="13" cy="13" rx="11" ry="4.6" stroke="#C9A227" stroke-width="1" opacity=".8" transform="rotate(38 13 13)"/>
+        </svg>
+        <span>ORYX CENTRE<small>Strategic Futures</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#research">Research</a>
+        <a href="index.html#framework">Framework</a>
+        <a href="index.html#paper">Working Paper</a>
+        <a href="index.html#about">About</a>
+        <a href="oryx-ai.html">Evidence Audit</a>
+      </nav>
+      <a class="btn" href="mailto:amartya@oryxai.in">Engage &#8599;</a>
+    </div>
+  </div>
+</header>
+<nav aria-label="Breadcrumb" style="max-width:1100px;margin:0 auto;padding:118px 24px 0;font-size:13px;color:#5a6b84"><a href="/" style="color:inherit">Home</a> &rsaquo; How to check if AI cited retracted papers</nav>
+
+
+<main id="main"><header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">Guide &mdash; For researchers</div>
+    <h1 style="margin-top:24px">How to check if AI cited retracted papers</h1>
+    <p class="sub">AI models cite papers that were retracted after their training data was collected — and say nothing about it. Check every AI-cited paper's status before you submit.</p>
+  </div>
+</header>
+
+<div class="rule-double" aria-hidden="true"></div>
+
+<section>
+  <div class="wrap">
+    <div class="paper-panel guide">
+      <p style="border-left:4px solid #C9A227;background:#FFFFFF;padding:18px 22px;margin:0 0 34px;font-size:18px;line-height:1.65"><strong>In short:</strong> AI models cite papers that were retracted after their training data was collected — and say nothing about it. Check every AI-cited paper's status before you submit.</p>
+      <p>A citation check that stops at "does this paper exist" misses the failure this guide is about. A retracted paper exists. It has a DOI, a title, authors, a journal, and a page that resolves. Everything a citation-existence check looks for is present — and the paper has been struck from the record of science. Citing it as live borrows credibility from work that has been formally withdrawn, and an AI draft will do exactly that, silently, because the model has no way of knowing the retraction happened.</p>
+      <p>That is the specific failure: not a fabricated citation, but a real citation to discredited work, presented as if nothing happened. This guide is the check for it — five steps, run on every paper an AI cited, before the document goes out under your name.</p>
+      <h2>The evidence it is real</h2>
+      <p>Three independent measurements, all from other people's work, all labelled as such:</p>
+      <ul><li><strong>An open model barely mentions retractions.</strong> Céphéide / Loxyn tested OLMo 2, an open model whose training data is public, against 291 retracted papers it had seen often. In what the model had read about those papers, only <strong>7.7% of the passages mentioned the retraction</strong> (Zenodo record 24098388, v1.2, 31 Oct 2026; article arXiv:2610.34379). The same measurement found about <strong>12,200 retracted papers sitting in peS2o</strong>, a training corpus, <strong>79% with no mention of the retraction</strong> — and, from OpenAlex data, <strong>53% of a random sample of retracted papers are still cited a year or more after retraction</strong>. The retraction is in the data. The model does not surface it.</li><li><strong>Research tools cite retracted papers without flagging them.</strong> In a study by Weikuan Gu and colleagues at the University of Tennessee, ChatGPT (GPT-4o) was asked questions based on information from 21 retracted papers on medical imaging. The chatbot's answers <strong>referenced retracted papers in five cases but advised caution in only three</strong>. When MIT Technology Review ran the same 21 papers through AI tools advertised for research work in June 2026, <strong>Elicit referenced five of the retracted papers, Ai2 ScholarQA 17, Perplexity 11, and Consensus 18 — all without noting the retractions</strong>. In a re-test in August, Consensus cited only five. (MIT Technology Review reporting, as reproduced in AI Incident Database report 6226.)</li><li><strong>A model can praise a retracted paper and never mention the retraction.</strong> Mike Thelwall and colleagues asked ChatGPT-4o mini to evaluate the quality of 217 retracted and low-quality papers from different fields, each rated 30 times — 6,510 reports in total. <strong>None of the chatbot's responses mentioned retractions or other concerns</strong>, and it gave 190 of the papers high-quality ratings such as "world leading" or "internationally excellent" (<em>Learned Publishing</em>, August 2025, as reported by MIT Technology Review).</li></ul>
+      <p>The pattern is consistent across models, tools, and studies: the retraction is the one fact about a paper that AI output systematically fails to carry. A citation that resolves is not a citation that is still valid.</p>
+      <h2>Why AI misses retractions</h2>
+      <p>Four properties of how models and tools are built make this failure structural, not accidental:</p>
+      <ul><li><strong>The training cutoff.</strong> A model learns from data collected at a fixed point in time. If a paper is retracted after that cutoff, the model has no way of knowing — its training data still contains the paper as live work. A retraction is an event that happens to a paper after publication; the model's knowledge of the paper is frozen at the moment it was collected.</li><li><strong>Most tools do not check in real time.</strong> Most AI research tools do not check a paper's status against a retraction database before they answer. They respond from what they learned in training, even when some of it is no longer valid. Elicit told MIT Technology Review it removes retracted papers flagged by the scholarly catalogue OpenAlex from its database; Ai2 said its tool does not automatically detect or remove retracted papers; Perplexity said it does "not ever claim to be 100% accurate."</li><li><strong>Publishers do not mark retractions uniformly.</strong> Where things are retracted, they can be marked in very different ways — "correction", "expression of concern", "erratum", and "retracted" are among the labels publishers add, for many different reasons. A retraction notice is often published as a separate article linked to the paper, outside the paywall, rather than stamped on the paper itself. A check that only opens the paper's page can miss it.</li><li><strong>No retraction database is complete.</strong> Retraction Watch manually curates and maintains its database of retractions, and its co-founder is careful not to describe it as comprehensive — creating one would require more resources than anyone has, because "someone has to do it all by hand if you want it to be accurate." Preprint copies of a retracted paper also keep circulating after the journal version is withdrawn, so the paper is findable long after it has been struck.</li></ul>
+      <h2>What Oryx's own audits show</h2>
+      <p>Oryx checked 194 citations across 30 AI-generated research briefs, claim by claim against the source each citation pointed to: 50 verified, 95 broken, 17 mismatched, 31 unverifiable, and 1 with no URL at all (Paper 2 v2, DOI 10.5281/zenodo.23731235 — a pilot, not a universal rate). In a smaller study of 66 AI-generated citations, 31 had broken links, 7 mismatched the claim, 11 could not be verified, and 17 both resolved and fully supported the claim (Working Paper v3, DOI 10.5281/zenodo.23718472).</p>
+      <p>The mismatch verdict — 17 of 194 — is the closest analogue to a retracted citation: the link works, the paper is real, and the claim is not in it. A retracted citation is the same shape with higher stakes: the paper is real, the link works, and the paper itself has been withdrawn. The citation check that catches a mismatch is the check that catches a retraction — but only if the check includes a status step. A resolve-and-read check without a status check passes a retracted paper.</p>
+      <p>The Oryx AI beta flags retraction status on the sources it checks, using OpenAlex's is_retracted field — live since 21 Nov 2026 (commit 0fb1d34, 380 tests passing on the live server), with the flag shown in the report's Sources section. A separate live demonstration the same week forced a withdrawn preprint through the check and excluded it end to end. Two honest limits on that flagging, stated plainly: it is only as good as the underlying data — a retraction that OpenAlex has not yet recorded will not be flagged — and it flags status at the moment of the check, so a paper retracted after the check still needs re-checking. The flag is a check, not a guarantee.</p>
+      <h2>The 5-step retraction check</h2>
+      <p>Run this on every paper an AI cited, not just the ones you are suspicious of. Retracted papers do not look retracted in a reference list.</p>
+      <ol><li><strong>List every AI-cited paper yourself.</strong> Do not trust the model's reference list as your working list — extract the citations from the draft and write them down, one row per paper: authors, title, year, journal, DOI. If a citation has no DOI, find one before you go further; a citation you cannot resolve to a record is unverifiable, and an unverifiable citation is not a checked one.</li><li><strong>Open the publisher page.</strong> Follow the DOI to the journal's page for the paper. Look for a retraction notice, a retraction banner, or a status line — and look for a linked retraction notice published as a separate article. Do not stop at the abstract: the abstract page of a retracted paper often looks entirely normal, with the notice one click away.</li><li><strong>Check CrossMark.</strong> Where the publisher supports it, the CrossMark "Check for updates" button on the article page gives the current status of the record — retracted, corrected, or up to date. It is the publisher's own status signal, and it is free to use.</li><li><strong>Check the retraction databases.</strong> Search the paper in the Retraction Watch database (retractiondatabase.org) and check its OpenAlex record for the is_retracted flag. Use both: the databases do not agree perfectly, and a paper one misses the other may catch. A paper that appears in neither is not proven clean — it is only not flagged — but a paper that appears in either is retracted, and the check stops there.</li><li><strong>Re-check close to submission.</strong> A clean reference can be retracted while the manuscript is still in revision. Run steps 2–4 again on all AI-assisted citations the day you submit, not the day you drafted. The re-check is part of the check, not a repetition of it.</li></ol>
+      <p>Know the labels before you start, because they are not interchangeable. <strong>Retracted</strong> means the paper is withdrawn and should not be relied on. <strong>Corrected</strong> means an error was fixed and the paper stands with the correction. <strong>Expression of concern</strong> means the journal has doubts and is investigating — the paper is not retracted, but it is not clean either, and a load-bearing claim should not rest on it until the concern is resolved. <strong>Erratum</strong> is a minor correction. Only "retracted" is a failed check; the others are warnings that change how much weight the citation can carry.</p>
+      <h2>What to do when a load-bearing citation is retracted</h2>
+      <p>Finding a retracted citation in your own draft is a good outcome — the check worked. What you do next matters more than the finding:</p>
+      <ul><li><strong>Re-examine the conclusion, not just the citation.</strong> If the claim depended on the retracted paper, the claim goes too — or it needs a different, live source. Swapping in a replacement citation while keeping the same claim is only honest if the replacement source actually supports the claim. Do not quietly swap the citation and keep the sentence.</li><li><strong>Do not cite the retraction as the paper.</strong> A retracted paper may still be mentioned in your work — for example, to note that a line of research was withdrawn — but it must be identified as retracted when you do. A retraction notice is itself a citable source; the retracted paper is not a source for its findings.</li><li><strong>Record the change.</strong> Note in your check log which citation was retracted, when you found it, and what replaced it. If a reviewer, editor, or reader later asks how the reference list was checked, the log is the answer. If the paper is retracted after publication, the same record shows the check was done in good faith at the time.</li></ul>
+      <h2>Common traps</h2>
+      <ul><li><strong>The preprint copy.</strong> A paper retracted by its journal can still be sitting on a preprint server, a repository, or an author's own site. The model may have cited the preprint copy, which carries no retraction notice. Check the journal version, not just the copy the model found.</li><li><strong>The retraction notice as a separate article.</strong> Many publishers, including <em>Nature</em> and the <em>BMJ</em>, publish retraction notices as separate articles linked to the paper. A check that opens only the paper's page and reads the abstract will not see it. Follow the link to the notice.</li><li><strong>The finding cited through a secondary source.</strong> The model may cite a review or a later paper that itself cites the retracted work. The citation in your draft looks clean; the evidence behind it is withdrawn. When a load-bearing claim rests on a chain of citations, check the original source, not just the one in front of you.</li><li><strong>The label behind a paywall.</strong> The retraction notice is usually outside the paywall, but the paper itself may not be. If you cannot open the paper, use the free status checks — CrossMark, the Retraction Watch database, OpenAlex — rather than accepting the citation on trust.</li><li><strong>The "retracted" paper that is actually corrected.</strong> Not every status flag means the paper is dead. A correction is not a retraction, and dropping a corrected paper you could have kept weakens your draft for nothing. Read the notice before you decide.</li></ul>
+      <h2>A 10-minute pre-submission routine</h2>
+      <p>The day you submit, run the status check on every AI-assisted citation in the document:</p>
+      <ol><li>Open your check log — one line per citation: citation, verdict (verified / broken / mismatch / unverifiable), date checked, and the DOI or link you actually opened.</li><li>Re-run steps 2–4 on each citation: publisher page, CrossMark, Retraction Watch, OpenAlex.</li><li>Any citation that now shows retracted, or that you cannot verify, comes out or gets replaced — and the claim it supported is re-examined, not just re-cited.</li><li>Date the log. It takes minutes per citation, and it is your defence if a reviewer asks how the reference list was checked.</li></ol>
+      <p>A reference list that resolves is not a reference list that is still valid. The retraction check is the step that closes the gap between the two.</p>
+      <h2>Sources and further reading</h2>
+      <ul><li>Oryx Paper 2 v2, <em>Trust, But Verify</em> (Zenodo DOI 10.5281/zenodo.23731235) — the 194-citation audit.</li><li>Oryx Working Paper v3, <em>From Answers to Auditable Intelligence</em> (Zenodo DOI 10.5281/zenodo.23718472) — the verification method and the 66-citation study.</li><li>Céphéide / Loxyn, "Officially corrected errors persist in AI training data" (Zenodo record 24098388, v1.2, 31 Oct 2026; article arXiv:2610.34379) — the 291-paper OLMo 2 measurement and the peS2o / OpenAlex figures.</li><li>MIT Technology Review reporting on AI tools and retracted papers, as reproduced in AI Incident Database report 6226 — the Gu study (21 retracted medical imaging papers), the June 2026 research-tool test, and the Thelwall study (<em>Learned Publishing</em>, August 2025).</li><li>Retraction Watch database (retractiondatabase.org) and OpenAlex (is_retracted field) — the two free status checks used in step 4.</li></ul>
+      <hr>
+      <p>Oryx offers a <a href="free-check.html" style="text-decoration:underline">free 5-citation check</a> — five citations from any document, checked claim by claim, results in 5 working days — and a pilot audit of a full document for ₹7,500 in India / $150 abroad, payable only if criteria agreed beforehand are met, with human review in 3–5 working days. Contact: <a href="mailto:amartya@oryxai.in" style="text-decoration:underline">amartya@oryxai.in</a>.</p>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap cta">
+    <div class="eyebrow">Start a conversation</div>
+    <h2>What should rigorous<br><span class="accent">research</span> be<br>working on?</h2>
+    <a class="btn gold" href="mailto:amartya@oryxai.in">amartya@oryxai.in &#8599;</a>
+  </div>
+</div>
+
+</main><footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>Oryx Centre for Strategic Futures</h3>
+        <p style="font-size:15px;max-width:340px">Independent research initiative working on AI governance, geopolitics, emerging technologies and strategic foresight, from the Global South.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <a href="index.html#research">Research</a>
+        <a href="index.html#framework">Framework</a>
+        <a href="index.html#paper">Working Paper</a>
+        <a href="index.html#about">About</a>
+        <a href="oryx-ai.html">Evidence Audit</a>
+        <a href="oryx-ai-sample-report.html">Sample Report</a>
+        <a href="how-to-check-ai-vendor-claims.html">Vendor-claims guide</a>
+        <a href="how-to-check-ai-citations.html">Citations guide</a>
+        <a href="broken-links-ai-citations.html">Broken-links guide</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="refund-policy.html">Refund Policy</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <a href="mailto:amartya@oryxai.in">amartya@oryxai.in</a>
+        <a href="mailto:riya@oryxcentre.dpdns.org">riya@oryxcentre.dpdns.org</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-mark">ORYX</div>
+  <div class="wrap foot-bar">
+    <span class="small">&copy; 2026 Oryx Centre for Strategic Futures &middot; Noida, India</span>
+    <span class="small">Auditable intelligence, human direction.</span>
+  </div>
+</footer>
+
+<div class="progress" aria-hidden="true"></div>
+<script>
+(function(){
+  var targets=document.querySelectorAll('.card,.fcard,.step,.col3,.paper-panel,.diagram,.book-cover,.book>div,.foot-grid>*,.sec-head,.sec-head>*,.statement>*,.philosophy .wrap>*,.cta>*,footer');
+  targets.forEach(function(el){el.classList.add('rv')});
+  ['.cards','.founder-cards','.cols3','.steps','.sec-head','.statement','.philosophy .wrap','.cta','.foot-grid','.book'].forEach(function(sel){
+    document.querySelectorAll(sel+' > *').forEach(function(el,i){el.style.transitionDelay=(i*70)+'ms'});
+  });
+  function revealAll(){targets.forEach(function(el){el.classList.add('in')})}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+    targets.forEach(function(el){io.observe(el)});
+    setTimeout(revealAll,3500);
+  } else { revealAll(); }
+  var bar=document.querySelector('.progress');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.transform='scaleX('+(max>0?h.scrollTop/max:0)+')';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+
+</body>
+</html>
