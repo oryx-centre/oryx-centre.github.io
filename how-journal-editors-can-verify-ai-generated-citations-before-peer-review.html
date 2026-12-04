@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9QG5K306F0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9QG5K306F0');
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How journal editors can verify AI-generated citations before peer review — Oryx</title>
+<link rel="canonical" href="https://oryxai.in/how-journal-editors-can-verify-ai-generated-citations-before-peer-review.html">
+<link rel="icon" type="image/png" href="/favicon-mark.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://oryxai.in/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oryx Centre for Strategic Futures — Research you can audit.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="A paper's reference list is the first thing a journal editor can check — and the easiest place for AI-generated citations to fail. A six-point pre-review check.">
+<meta property="og:title" content="How journal editors can verify AI-generated citations before peer review | Oryx Centre for Strategic Futures">
+<meta property="og:description" content="A paper's reference list is the first thing a journal editor can check — and the easiest place for AI-generated citations to fail. A six-point pre-review check.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oryxai.in/how-journal-editors-can-verify-ai-generated-citations-before-peer-review.html">
+<meta property="og:site_name" content="Oryx Centre for Strategic Futures">
+<meta name="twitter:title" content="How journal editors can verify AI-generated citations before peer review | Oryx Centre for Strategic Futures">
+<meta name="twitter:description" content="A paper's reference list is the first thing a journal editor can check — and the easiest place for AI-generated citations to fail. A six-point pre-review check.">
+<meta name="twitter:image" content="https://oryxai.in/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+    :root{
+      --paper:#FAF8F2; --white:#FFFFFF; --navy:#0A2240; --navy2:#071A30; --navy3:#12325E;
+      --gold:#C9A227; --gold2:#8A6D10; --ink:#16233C; --mut:#52607A;
+      --line:rgba(10,34,64,.16); --line2:rgba(10,34,64,.10);
+      --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+      --sans:'Public Sans',Helvetica,Arial,sans-serif;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+    .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+    a{color:inherit;text-decoration:none}
+    .eyebrow{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
+    .eyebrow:before{content:"";display:inline-block;width:28px;height:2px;background:var(--gold);vertical-align:middle;margin-right:12px}
+    .small{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+    .accent{color:var(--gold2);font-style:italic}
+    .rule-double{height:5px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+  
+    /* HEADER: navy utility strip + white masthead, White House style */
+    header.site{position:fixed;top:0;left:0;right:0;z-index:50}
+    .strip{background:var(--navy2);color:#C7D0DE;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+    .strip-in{display:flex;justify-content:space-between;gap:16px;align-items:center;height:36px}
+    .strip-in a:hover{color:#fff}
+    .masthead{background:rgba(250,248,242,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .nav-in{display:flex;align-items:center;justify-content:space-between;height:74px}
+    .brand{display:flex;align-items:center;gap:13px;font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:.06em;color:var(--navy)}
+    .brand small{display:block;font-family:var(--sans);font-size:9px;font-weight:700;letter-spacing:.30em;color:var(--gold2)}
+    .brand svg{display:block;flex:0 0 auto}
+    .nav-links{display:flex;gap:36px}
+    .nav-links a{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);position:relative;transition:color .3s}
+    .nav-links a:after{content:"";position:absolute;left:0;bottom:-8px;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s}
+    .nav-links a:hover{color:var(--gold2)}
+    .nav-links a:hover:after{transform:scaleX(1)}
+    .btn{display:inline-block;background:var(--navy);color:#fff;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:15px 26px;border:1px solid var(--navy);transition:transform .3s,box-shadow .3s,background .3s}
+    .btn:hover{background:var(--navy3);transform:translateY(-2px);box-shadow:0 12px 28px -12px rgba(10,34,64,.45)}
+    .btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+    .btn.ghost:hover{background:var(--navy);color:#fff}
+    .btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+    .btn.gold:hover{background:#D9B83C}
+    @media(max-width:900px){.nav-links{display:none}.strip-in span:last-child{display:none}}
+  /* LAYOUT FIX 17 Nov 2026 — masthead stays on one line; long links may break */
+  .brand{flex-shrink:0}
+  .brand span{white-space:nowrap}
+  .nav-links{gap:16px}
+  .nav-links a{white-space:nowrap}
+  .nav-in .btn{white-space:nowrap;flex-shrink:0;padding:13px 18px}
+  a{overflow-wrap:anywhere}
+  @media(max-width:1280px){.brand{font-size:20px}.nav-links a{font-size:11px}}
+  @media(max-width:1150px){.nav-links{display:none}}
+  @media(max-width:560px){.brand{font-size:18px}.masthead .wrap{padding:0 12px}.nav-in .btn{padding:11px 12px;font-size:11px}}
+  @media(max-width:380px){.brand{font-size:16px}.brand svg{width:24px;height:24px}.nav-in .btn{padding:10px 10px;font-size:10px}}
+  @media(max-width:340px){.masthead .wrap{padding:0 8px}.brand{font-size:13px;letter-spacing:.02em;gap:8px}.nav-in .btn{padding:10px 8px}}
+  
+    /* HERO */
+    .hero{padding:48px 0 96px;position:relative;overflow:hidden}
+    .hero:before{content:"";position:absolute;top:-20%;right:-10%;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,.16),transparent 65%);filter:blur(60px);pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;position:relative}
+    @media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+    h1{font-family:var(--serif);font-size:clamp(2.9rem,5.8vw,5rem);line-height:1.04;font-weight:600;letter-spacing:-.01em;color:var(--navy)}
+    .hero p.sub{color:var(--mut);font-size:19px;max-width:540px;margin:30px 0 38px;line-height:1.7}
+    .hero-cta{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+    .textlink{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:3px;transition:color .3s}
+    .textlink:hover{color:var(--gold2)}
+    .orbit{position:relative;aspect-ratio:1/1;max-width:520px;margin:0 auto;width:100%}
+    .orbit .glow{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(10,34,64,.10),rgba(201,162,39,.08) 55%,transparent 72%)}
+    .orbit svg{position:absolute;inset:0;width:100%;height:100%}
+    .orbit .tag{position:absolute;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--navy);text-transform:uppercase;line-height:1.7}
+    .orbit .tag span{color:var(--gold2)}
+    .hero-meta{margin-top:96px;border-top:1px solid var(--line);padding-top:22px;display:flex;gap:18px;align-items:center;position:relative}
+    .hero-meta .rule{flex:0 0 120px;height:1px;background:var(--gold)}
+  
+    /* BANDS + SECTIONS */
+    .band{background:var(--navy);color:#EDF0F5}
+    .band .eyebrow{color:var(--gold)}
+    .statement{padding:120px 0}
+    .statement h2{font-family:var(--serif);font-size:clamp(2rem,4.2vw,3.5rem);line-height:1.15;font-weight:600;max-width:980px}
+    section{padding:120px 0}
+    .sec-head{margin-bottom:60px}
+    .sec-head h2{font-family:var(--serif);font-size:clamp(2.2rem,4.4vw,3.5rem);line-height:1.08;font-weight:600;color:var(--navy);margin-top:18px}
+    .sec-head p{color:var(--mut);font-size:18px;max-width:660px;margin-top:20px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    @media(max-width:900px){.cards{grid-template-columns:1fr}}
+    .card{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--gold);padding:36px 30px 42px;position:relative;transition:transform .45s cubic-bezier(.22,.61,.36,1),box-shadow .45s,border-color .45s}
+    .card:hover{transform:translateY(-6px);box-shadow:0 24px 48px -24px rgba(10,34,64,.28);border-color:rgba(10,34,64,.28)}
+    .card .num{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--gold2);margin-bottom:52px}
+    .card h3{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--navy);margin-bottom:14px;line-height:1.25}
+    .card p{color:var(--mut);font-size:16px}
+  
+    /* FRAMEWORK */
+    .sys-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+    @media(max-width:900px){.sys-grid{grid-template-columns:1fr}}
+    .diagram{border:1px solid var(--line);background:var(--white);padding:34px;position:relative;transition:transform .45s,box-shadow .45s}
+    .diagram:hover{transform:translateY(-4px);box-shadow:0 24px 48px -24px rgba(10,34,64,.25)}
+    .diagram .cap{display:flex;justify-content:space-between;margin-top:18px}
+    .steps{border-top:1px solid var(--line)}
+    .step{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:24px 18px;border-bottom:1px solid var(--line);align-items:baseline;transition:background .3s,transform .3s}
+    .step:hover{transform:translateX(6px)}
+    .step .n{font-size:13px;font-weight:700;color:var(--gold2);letter-spacing:.1em}
+    .step h3{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--navy);margin-bottom:6px}
+    .step p{color:var(--mut);font-size:15.5px}
+    .step.active{background:rgba(10,34,64,.05);border-left:3px solid var(--gold)}
+    .step.active .n{color:var(--gold2)}
+  
+    /* PAPER — official document frame */
+    .paper-panel{border:1px solid var(--line);background:var(--white);padding:52px;box-shadow:0 0 0 6px var(--paper),0 0 0 7px var(--line);transition:transform .45s,box-shadow .45s}
+    @media(max-width:700px){.paper-panel{padding:32px 24px}}
+    .paper-panel .title{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.25;font-weight:600;color:var(--navy);max-width:820px}
+    .paper-panel p{color:var(--mut);font-size:17px;max-width:780px}
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 36px}
+    .chip{font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--navy);border:1px solid rgba(10,34,64,.30);border-radius:999px;padding:8px 14px;transition:transform .3s,border-color .3s,background .3s}
+    .chip:hover{transform:translateY(-2px);border-color:var(--gold);background:rgba(201,162,39,.08)}
+  
+    /* PHILOSOPHY */
+    .philosophy{position:relative;overflow:hidden}
+    .watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--serif);font-size:clamp(6rem,19vw,17rem);font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.05);white-space:nowrap;pointer-events:none;line-height:1}
+    .philosophy h2{font-family:var(--serif);font-size:clamp(2.2rem,4.4vw,3.5rem);line-height:1.1;font-weight:600;position:relative}
+    .philosophy p{color:#C7D0DE;font-size:18px;max-width:720px;margin-top:26px;position:relative}
+    .cols3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:90px;position:relative}
+    @media(max-width:900px){.cols3{grid-template-columns:1fr}}
+    .col3{padding:6px 34px 6px 30px;border-left:1px solid rgba(255,255,255,.18)}
+    .col3 h3{font-family:var(--serif);font-size:22px;font-weight:600;margin:16px 0 12px}
+    .col3 p{color:#C7D0DE;font-size:16px;margin:0 0 18px}
+    .col3 .textlink{color:#fff}
+  
+    /* BOOK */
+    .book{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+    @media(max-width:900px){.book{grid-template-columns:1fr}}
+    .book-cover{border:1px solid var(--line);border-top:3px solid var(--gold);background:var(--white);padding:52px 40px;position:relative;transition:transform .45s,box-shadow .45s}
+    .book-cover:hover{transform:translateY(-4px);box-shadow:0 24px 48px -24px rgba(10,34,64,.25)}
+    .book-cover .bt{font-family:var(--serif);font-size:30px;line-height:1.25;font-weight:600;color:var(--navy)}
+    .book h2{font-family:var(--serif);font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.12;font-weight:600;color:var(--navy)}
+    .book p{color:var(--mut);font-size:17px;margin-top:20px}
+  
+    /* FOUNDERS */
+    .founder-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    @media(max-width:900px){.founder-cards{grid-template-columns:1fr}}
+    .fcard{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--gold);padding:42px 38px 46px;position:relative;transition:transform .45s,box-shadow .45s}
+    .fcard:hover{transform:translateY(-6px);box-shadow:0 24px 48px -24px rgba(10,34,64,.28)}
+    .medallion{width:92px;height:92px;border-radius:50%;border:1px solid var(--navy);display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:30px;background:radial-gradient(circle at 50% 42%,rgba(201,162,39,.18),rgba(10,34,64,.04) 68%)}
+    .medallion:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid var(--gold)}
+    .medallion span{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.05em;color:var(--navy)}
+    .fcard h3{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--navy)}
+    .fcard h3 span{color:var(--gold2)}
+    .fcard .role{margin:6px 0 14px}
+    .fcard p{color:var(--mut);font-size:16.5px}
+    .fcard .flink{margin-top:20px}
+  
+    /* CTA + FOOTER */
+    .cta{text-align:center;padding:140px 0 120px;position:relative}
+    .cta h2{font-family:var(--serif);font-size:clamp(2.4rem,5.2vw,4.2rem);line-height:1.08;font-weight:600;margin:24px 0 44px}
+    footer{background:var(--navy2);color:#C7D0DE;position:relative;overflow:hidden}
+    .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding:56px 0 20px}
+    @media(max-width:900px){.foot-grid{grid-template-columns:1fr}}
+    .foot-grid h3{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+    .foot-grid a{display:block;margin-bottom:10px;font-size:15px}
+    .foot-grid a:hover{color:#fff}
+    .foot-mark{font-family:var(--serif);font-size:clamp(4.6rem,15.5vw,13.5rem);font-weight:700;line-height:.95;color:rgba(255,255,255,.05);letter-spacing:.04em;white-space:nowrap;text-align:center;padding:10px 0 0}
+    .foot-bar{border-top:1px solid rgba(255,255,255,.14);padding:22px 0 30px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+    .foot-bar .small{color:#8B96A9}
+  
+    /* ============ ANIMATION LAYER ============ */
+    .progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:60;background:linear-gradient(90deg,#C9A227,#D9B83C,#C9A227);transform-origin:0 50%;transform:scaleX(0)}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    .hero .eyebrow{animation:fadeUp .55s cubic-bezier(.22,.61,.36,1) both}
+    .hero h1{animation:fadeUp .55s .06s cubic-bezier(.22,.61,.36,1) both}
+    .hero p.sub{animation:fadeUp .55s .12s cubic-bezier(.22,.61,.36,1) both}
+    .hero-cta{animation:fadeUp .55s .18s cubic-bezier(.22,.61,.36,1) both}
+    .hero-meta{animation:fadeIn .7s .3s both}
+    .orbit{animation:fadeIn .7s .15s both}
+    @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-60px,40px) scale(1.12)}}
+    @keyframes orbitSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+    .orbit svg{animation:orbitSpin 120s linear infinite}
+    @keyframes glowPulse{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+    .orbit .glow{animation:glowPulse 7s ease-in-out infinite}
+    @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .orbit .tag{animation:floaty 6s ease-in-out infinite}
+    .orbit .tag:last-child{animation-delay:2.5s}
+    .js .rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.61,.36,1)}
+    .js .rv.in{opacity:1;transform:none}
+    @keyframes ruleDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    .hero-meta .rule{transform-origin:0 50%;animation:ruleDraw .8s .4s both}
+    @keyframes markBreathe{0%,100%{opacity:1}50%{opacity:.75}}
+    .watermark{animation:markBreathe 9s ease-in-out infinite}
+  
+  .skip{position:absolute;left:-9999px;top:0;background:var(--navy,#0A2240);color:#fff;padding:12px 18px;z-index:100;font-size:13px;font-weight:700}
+  .skip:focus{left:16px;top:16px}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #C9A227;outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){
+      *,*:before,*:after{animation:none!important;transition:none!important}
+      .js .rv{opacity:1;transform:none}
+      .progress{display:none}
+    }
+    /* ENQUIRY FORM */
+    .enquiry-form{max-width:720px}
+    .enquiry-form label{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin:22px 0 8px}
+    .enquiry-form input,.enquiry-form select,.enquiry-form textarea{width:100%;font-family:var(--sans);font-size:16px;color:var(--ink);background:var(--white);border:1px solid var(--line);padding:13px 16px}
+    .enquiry-form textarea{min-height:130px;resize:vertical}
+    .enquiry-form input:focus,.enquiry-form select:focus,.enquiry-form textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+    .enquiry-form .form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    @media(max-width:700px){.enquiry-form .form-row{grid-template-columns:1fr}}
+    .enquiry-form button{cursor:pointer;font-family:var(--sans)}
+    .enquiry-note{color:var(--mut);font-size:15px;margin-top:18px}
+    /* GUIDE ARTICLE */
+    .guide h2{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.2;font-weight:600;color:var(--navy);margin:54px 0 18px;max-width:820px}
+    .guide h2:first-child{margin-top:0}
+    .guide p{margin:0 0 20px}
+    .guide ul,.guide ol{margin:0 0 26px 26px;color:var(--mut);font-size:17px;max-width:780px}
+    .guide li{margin-bottom:10px;line-height:1.65}
+    .guide li::marker{color:var(--gold2);font-weight:700}
+    .guide strong{color:var(--ink)}
+    .guide hr{border:none;border-top:1px solid var(--line);margin:46px 0}
+    .guide p.fine{font-size:15px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"How journal editors can verify AI-generated citations before peer review","url":"https://oryxai.in/how-journal-editors-can-verify-ai-generated-citations-before-peer-review.html","isPartOf":{"@type":"WebSite","name":"Oryx Centre for Strategic Futures","url":"https://oryxai.in/"}}
+</script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://oryxai.in/"},
+{"@type":"ListItem","position":2,"name":"Guides","item":"https://oryxai.in/guides.html"},
+{"@type":"ListItem","position":3,"name":"How journal editors can verify AI-generated citations before peer review"}
+]}
+</script>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="strip">
+    <div class="wrap strip-in">
+      <span>Noida, India &middot; Est. 2026</span>
+      <span><a href="mailto:amartya@oryxai.in">amartya@oryxai.in</a></span>
+    </div>
+  </div>
+  <div class="masthead">
+    <div class="wrap nav-in">
+      <a class="brand" href="#top" aria-label="Oryx Centre for Strategic Futures">
+        <svg width="30" height="30" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <circle cx="13" cy="13" r="3.2" fill="#C9A227"/>
+          <ellipse cx="13" cy="13" rx="11" ry="4.6" stroke="#0A2240" stroke-width="1.3" transform="rotate(-24 13 13)"/>
+          <ellipse cx="13" cy="13" rx="11" ry="4.6" stroke="#C9A227" stroke-width="1" opacity=".8" transform="rotate(38 13 13)"/>
+        </svg>
+        <span>ORYX CENTRE<small>Strategic Futures</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#research">Research</a>
+        <a href="index.html#framework">Framework</a>
+        <a href="index.html#paper">Working Paper</a>
+        <a href="index.html#about">About</a>
+        <a href="oryx-ai.html">Evidence Audit</a>
+      </nav>
+      <a class="btn" href="mailto:amartya@oryxai.in">Engage &#8599;</a>
+    </div>
+  </div>
+</header>
+<nav aria-label="Breadcrumb" style="max-width:1100px;margin:0 auto;padding:118px 24px 0;font-size:13px;color:#5a6b84"><a href="/" style="color:inherit">Home</a> &rsaquo; How journal editors can verify AI-generated citations before peer review</nav>
+
+
+<main id="main"><header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">Guide &mdash; For journal editors</div>
+    <h1 style="margin-top:24px">How journal editors can verify AI-generated citations before peer review</h1>
+    <p class="sub">A paper's reference list is the first thing a journal editor can check — and the easiest place for AI-generated citations to fail. A six-point pre-review check.</p>
+  </div>
+</header>
+
+<div class="rule-double" aria-hidden="true"></div>
+
+<section>
+  <div class="wrap">
+    <div class="paper-panel guide">
+      <p style="border-left:4px solid #C9A227;background:#FFFFFF;padding:18px 22px;margin:0 0 34px;font-size:18px;line-height:1.65"><strong>In short:</strong> A paper's reference list is the first thing a journal editor can check — and the easiest place for AI-generated citations to fail. A six-point pre-review check. This guide is a verification method, not legal advice, not editorial policy advice, and not a substitute for the reader's own judgement or their journal's editorial rules.</p>
+      <p>Peer review is supposed to catch bad citations. In 2026 it repeatedly did not — because the failure now arrives before review, inside a reference list that looks complete. A paper published 6 October 2026 in a Taylor &amp; Francis journal, <em>New Review of Academic Librarianship</em>, cited 44 references; TorrentFreak checked the whole list and could not locate at least 10 of them — including a TorrentFreak article the outlet never published, a Harvard journal article that is not in the issue cited, and a US Department of Justice release listed twice under two titles, neither matching the release itself. The acknowledgments disclose the workflow: Consensus AI to sift the literature, ChatGPT to polish the language. The publisher referred the matter to its ethics teams. Peer review did not catch it; a claim-by-claim check would have.</p>
+<p>This guide is the editor's pre-review check. It runs before the manuscript goes to reviewers — on the reference list, not on the argument — because a reviewer reads the argument and trusts the references, and an AI-generated reference list is exactly the part a reviewer is least likely to re-open. Run it on every manuscript that arrives with a long reference list, and run the full version on any manuscript where the author discloses AI use in drafting or literature review.</p>
+<p>The failure is measurable, not hypothetical. In a published pilot audit of 194 AI-generated citations across 30 research briefs, only 50 (26%) fully held up: 95 (49%) had broken links, 17 (9%) pointed at a real source that said something else, 31 (16%) could not be verified at all, and 1 had no URL (Oryx Paper 2 v2, <a href="https://doi.org/10.5281/zenodo.23731235" style="text-decoration:underline">DOI 10.5281/zenodo.23731235</a>). A second pilot of 66 citations found 17 verified, 31 broken, 7 mismatched and 11 unverifiable (Working Paper v3, <a href="https://doi.org/10.5281/zenodo.23718472" style="text-decoration:underline">DOI 10.5281/zenodo.23718472</a>). These are pilot rates, not universal ones — but they describe the failure modes that show up in AI-drafted work of any kind, and a journal gives those failures a publication record and a DOI.</p>
+<h2>Why the editor has to check before review</h2>
+<p>Three things make the editor's position different from the reviewer's, and all three put the check on the editor's desk:</p>
+<ul>
+<li><strong>Reviewers trust the reference list.</strong> A reviewer reads for argument, method and contribution. They do not re-resolve 44 references. If the list is wrong, the review is built on sources that do not exist.</li>
+<li><strong>Publication is the point of no return.</strong> Once a paper is published, a bad citation is a correction, a retraction, or a quiet embarrassment — and the publisher, not the author, fields the questions. The Taylor &amp; Francis case is now an ethics-team matter.</li>
+<li><strong>The failure mode is invisible to a reader.</strong> A fabricated reference looks identical to a real one: author, year, journal, volume, pages. Nothing in the prose signals it. Only opening the source catches it — and only the editor can require that before review.</li>
+</ul>
+<p>None of this means manuscripts that used AI in drafting should be rejected. It means the references inside them are unverified until someone checks them — and the cheapest place to check is before review, when the cost is an afternoon, not a retraction.</p>
+<h2>The six-point pre-review check</h2>
+<p>Take the manuscript's reference list and run this check on it before sending the paper to reviewers. Check every reference behind a load-bearing claim, and a random sample of the rest.</p>
+<ol>
+<li><strong>Existence — does the source exist at all?</strong> Follow each link or DOI, or search the title, authors, year and venue. A reference that cannot be located in any database, publisher site or library catalogue is not a weak source — it is not a source. In the Z-Library paper, at least 10 of 44 references could not be located, including one attributed to an outlet that never published the article named. Start here: existence is the cheapest check and it catches the largest failure mode — in the 194-citation pilot, 95 of 194 links were simply broken.</li>
+<li><strong>Identity — is it the work the citation says it is?</strong> Confirm the title, authors, year, venue, volume and pages match the real work. A citation that names a real journal and a real year but an article that is not in that issue is a mismatch, not a typo: the Harvard journal article in the Z-Library paper was credited to an issue whose contents do not include it. Check the issue's table of contents, not just the journal's homepage.</li>
+<li><strong>Passage support — does the source say what the manuscript says it says?</strong> Open the source and read the passage the claim rests on. This is the check that catches the expensive failures. In Youssian v. Village of Kings Point (New York Supreme Court, Nassau County, 9 Sep 2026), the petition cited genuine cases and then quoted them for things they never said — Pell v Board of Education was cited for a planning-board rule when Pell concerns disproportionate administrative penalties. The court struck both petitions, dismissed the action, and imposed a $5,000 sanction plus $10,000 in fees and costs. A link-checker passes every one of those citations. Only reading the passage catches them. In the 194-citation pilot, 17 of 194 were exactly this mode: a real source saying something different.</li>
+<li><strong>Quotation accuracy — are the quoted words in the source?</strong> If the manuscript quotes a source, verify the quotation word for word. Fabricated or altered quotations inside real citations are the subtlest failure: the case exists, the link works, and the words are invented. The Youssian petition contained at least five fabricated or altered quotations. In Capital Standard v. U.S. Bank (Florida 2d DCA, 21 Aug 2026), 46 hallucinations across two briefs — non-existent cases, false quotations and real cases cited for propositions they never stated — drew a $1,500 fine, the other side's appellate fees, and a Bar referral. The court ordered a source-by-source audit: produce every case, highlight the exact passage supporting each proposition. That is the check, applied to a manuscript before review.</li>
+<li><strong>AI-use disclosure — what did the author say the tools did?</strong> Read the author's AI-use statement, if any, and compare it with what the references show. The Z-Library paper disclosed Consensus AI for literature review and ChatGPT for language — and the failures were in the literature review, not the language. A disclosure that says "AI was used for language polishing" does not cover a reference list assembled by a literature-search tool. If the manuscript used AI for literature search or citation assembly, check the whole list, not a sample. If there is no disclosure and the reference list shows the failure pattern — plausible-looking entries that do not resolve — ask the author before review, not after publication.</li>
+<li><strong>Date and version — is the cited work the current one?</strong> Check that the citation points to the version the claim needs: the published article, not a preprint that was later corrected; the current edition, not a superseded one. A citation to a work that was retracted, corrected or substantially revised after the manuscript's claims were written is a stale citation wearing a live reference. Retraction databases and the publisher's own correction notices are the check — a DOI resolver confirms existence, not currency.</li>
+</ol>
+<h2>Free tools that help (and what they do not do)</h2>
+<ul>
+<li><strong>Crossref DOI resolver</strong> — tells you whether a DOI exists and what it points to. It confirms existence, not support.</li>
+<li><strong>OpenAlex</strong> — an open bibliographic record: title, authors, year, venue, and whether the work is what the citation says it is.</li>
+<li><strong>Google Scholar and Semantic Scholar</strong> — find the real paper when the citation is close but wrong, and show whether a work has been retracted or corrected.</li>
+<li><strong>Retraction Watch database and publisher correction notices</strong> — check whether a cited work was retracted or corrected after the manuscript cited it.</li>
+<li><strong>The cited source itself</strong> — the only tool that checks passage support and quotation accuracy. For a journal article, the published PDF; for a book, the page the claim rests on. If the source is paywalled, the abstract and the issue's table of contents still settle existence and identity.</li>
+</ul>
+<p>Tools help you find the source. You still judge whether it supports the claim.</p>
+<h2>Traps that show up most in AI-generated reference lists</h2>
+<ul>
+<li><strong>A plausible source that does not exist.</strong> The reference looks complete — authors, year, publisher — and no such work was ever published. Check a sample of sources, starting with the ones behind the paper's central claims.</li>
+<li><strong>A real journal, wrong issue.</strong> The article is credited to an issue whose contents do not include it. Check the issue's table of contents.</li>
+<li><strong>A real source, wrong proposition.</strong> The work exists, but it does not say what the manuscript says it says. This is the failure the citation-existence check alone misses — and it is the one courts have now fined.</li>
+<li><strong>A fabricated quotation inside a real citation.</strong> The case or paper is real; the quoted words are not in it. Verify quotations word for word.</li>
+<li><strong>A doubled source under two titles.</strong> The same release or report listed twice with different titles, neither matching the original. Cross-check duplicates against the original document.</li>
+<li><strong>A disclosure that does not cover the failure.</strong> "AI used for language" does not cover a reference list built by a literature-search tool. Match the disclosure to the part of the manuscript that actually failed.</li>
+<li><strong>A failure that reaches the bench, not just the bar.</strong> In Jackson Federation of Teachers v. Fitch (5th Cir. 22 Oct 2026), a federal appeals court vacated a district judge's injunction and reassigned the case after finding fabricated parties, quotations and a non-existent Fourth Circuit case in the judge's orders — a law clerk had used Perplexity on an early draft. If a court order can carry a hallucinated citation through correction, a manuscript's reference list certainly can.</li>
+</ul>
+<h2>A pre-review routine</h2>
+<ol>
+<li><strong>Run the check before assigning reviewers.</strong> Existence and identity on the full list; passage support and quotation accuracy on every reference behind a load-bearing claim, plus a random sample of the rest.</li>
+<li><strong>Ask the author about AI use in the literature review specifically.</strong> Not just "was AI used" — which tools, for which parts, and whether the reference list was assembled or checked by a tool.</li>
+<li><strong>Return the manuscript for correction when the check fails.</strong> A reference list with unlocatable entries or unsupported passages is a revise-and-resubmit, not a desk rejection and not a review assignment. Say which entries failed and how.</li>
+<li><strong>Keep the check record with the manuscript file.</strong> If a published paper is later questioned, the record shows what was checked before review — and that the journal did its part.</li>
+<li><strong>Spot-check published papers the same way.</strong> The Taylor &amp; Francis case reached publication. A periodic sample of recently published reference lists, checked the same way, tells the journal whether the pre-review check is working.</li>
+<li><strong>Check your journal's editorial rules.</strong> Some journals now require AI-use disclosure, reference verification, or both. This guide cannot tell you what your journal requires — but it can show you how to do the checking once the rule exists.</li>
+</ol>
+<h2>What to do with the ones that fail</h2>
+<ul>
+<li><strong>Ask the author to fix it</strong> — a real source for a broken citation, the correct issue for a misattributed article, the actual passage for an unsupported claim. A credible author can answer; an evasive one has answered too.</li>
+<li><strong>Do not send a failing manuscript to review.</strong> Reviewers cannot fix a reference list they do not check, and a review of a paper built on nonexistent sources wastes the reviewers' time and the journal's reputation.</li>
+<li><strong>Treat a pattern as a signal, not a coincidence.</strong> One broken link is a typo. Ten unlocatable references in 44 — with a literature-search tool disclosed — is a method failure, and the manuscript needs its evidence rebuilt, not its typos fixed.</li>
+<li><strong>Never publish a paper whose references you could not verify</strong>, and never let a polished reference list substitute for the check. If the paper is later questioned, the record of what was checked before review is the journal's answer.</li>
+</ul>
+<h2>The one-line rule</h2>
+<p>A reference list is not evidence because it is complete and well formatted. It is evidence because each entry resolves to a real source, is the work it claims to be, and says what the manuscript says it says. Open the source, read the passage, match the quotation — and send to review only what survives all three.</p>
+      <h2>Sources and further reading</h2>
+      <ul><li>Oryx Paper 2 v2, <em>Trust, But Verify</em> (<a href="https://doi.org/10.5281/zenodo.23731235" style="text-decoration:underline">Zenodo DOI 10.5281/zenodo.23731235</a>)</li><li>Oryx Working Paper v3, <em>From Answers to Auditable Intelligence</em> (<a href="https://doi.org/10.5281/zenodo.23718472" style="text-decoration:underline">Zenodo DOI 10.5281/zenodo.23718472</a>)</li><li>TorrentFreak, "AI-assisted paper on Z-Library cites a TorrentFreak article that doesn't exist" (24 Oct 2026), <a href="https://torrentfreak.com/ai-assisted-paper-on-z-library-cites-a-torrentfreak-article-that-doesnt-exist/" style="text-decoration:underline">https://torrentfreak.com/ai-assisted-paper-on-z-library-cites-a-torrentfreak-article-that-doesnt-exist/</a> — paper: "Z-Library and Full-Text Access: Democratizing Knowledge or Undermining Copyright Ethics?", New Review of Academic Librarianship, DOI 10.1080/13614533.2026.2742162</li><li>Jackson Federation of Teachers v. Fitch, No. 25-60496 (5th Cir. 22 Oct 2026)</li><li>Capital Standard, LLC v. U.S. Bank National Association, No. 2D2024-1392 (Fla. 2d DCA, 21 Aug 2026)</li><li>Youssian v. Village of Kings Point, 2026 NY Slip Op 26150 (Sup. Ct., Nassau County, 9 Sep 2026)</li></ul>
+      <hr>
+      <p>Oryx AI offers claim-level evidence audits for research drafts, reports and vendor claims — ₹7,500 per pilot report, payable only on acceptance, currently invite-only beta (contact: <a href="mailto:amartya@oryxai.in" style="text-decoration:underline">amartya@oryxai.in</a>).</p>
+      <p><em>Oryx Centre for Strategic Futures is a two-person research initiative (Udyam-registered micro enterprise) working on auditable AI.</em></p>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap cta">
+    <div class="eyebrow">Start a conversation</div>
+    <h2>What should rigorous<br><span class="accent">research</span> be<br>working on?</h2>
+    <a class="btn gold" href="mailto:amartya@oryxai.in">amartya@oryxai.in &#8599;</a>
+  </div>
+</div>
+
+</main><footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>Oryx Centre for Strategic Futures</h3>
+        <p style="font-size:15px;max-width:340px">Independent research initiative working on AI governance, geopolitics, emerging technologies and strategic foresight, from the Global South.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <a href="index.html#research">Research</a>
+        <a href="index.html#framework">Framework</a>
+        <a href="index.html#paper">Working Paper</a>
+        <a href="index.html#about">About</a>
+        <a href="oryx-ai.html">Evidence Audit</a>
+        <a href="oryx-ai-sample-report.html">Sample Report</a>
+        <a href="how-to-check-ai-vendor-claims.html">Vendor-claims guide</a>
+        <a href="how-to-check-ai-citations.html">Citations guide</a>
+        <a href="broken-links-ai-citations.html">Broken-links guide</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="refund-policy.html">Refund Policy</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <a href="mailto:amartya@oryxai.in">amartya@oryxai.in</a>
+        <a href="mailto:riya@oryxcentre.dpdns.org">riya@oryxcentre.dpdns.org</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-mark">ORYX</div>
+  <div class="wrap foot-bar">
+    <span class="small">&copy; 2026 Oryx Centre for Strategic Futures &middot; Noida, India</span>
+    <span class="small">Auditable intelligence, human direction.</span>
+  </div>
+</footer>
+
+<div class="progress" aria-hidden="true"></div>
+<script>
+(function(){
+  var targets=document.querySelectorAll('.card,.fcard,.step,.col3,.paper-panel,.diagram,.book-cover,.book>div,.foot-grid>*,.sec-head,.sec-head>*,.statement>*,.philosophy .wrap>*,.cta>*,footer');
+  targets.forEach(function(el){el.classList.add('rv')});
+  ['.cards','.founder-cards','.cols3','.steps','.sec-head','.statement','.philosophy .wrap','.cta','.foot-grid','.book'].forEach(function(sel){
+    document.querySelectorAll(sel+' > *').forEach(function(el,i){el.style.transitionDelay=(i*70)+'ms'});
+  });
+  function revealAll(){targets.forEach(function(el){el.classList.add('in')})}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+    targets.forEach(function(el){io.observe(el)});
+    setTimeout(revealAll,3500);
+  } else { revealAll(); }
+  var bar=document.querySelector('.progress');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.transform='scaleX('+(max>0?h.scrollTop/max:0)+')';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+
+</body>
+</html>
