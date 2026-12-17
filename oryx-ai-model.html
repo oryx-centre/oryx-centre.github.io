@@ -34,8 +34,8 @@
 <meta name="twitter:image" content="https://oryxai.in/og-image.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is the Oryx AI the same as the beta?","acceptedAnswer":{"@type":"Answer","text":"No. The beta is Oryx Evidence Audit: a human-reviewed report, invite-only. Oryx AI is direct access to the model itself, with no report and no review queue. Same work, different door."}},
-{"@type":"Question","name":"When does access open?","acceptedAnswer":{"@type":"Answer","text":"With the next model release. The waitlist hears first, in the order people joined."}},
+{"@type":"Question","name":"Is the Oryx AI the same as the beta?","acceptedAnswer":{"@type":"Answer","text":"No. The beta is Oryx Evidence Audit: a human-reviewed report, invite-only. Oryx AI is the experimental scorer behind the audit. It has not passed our evaluation gate and does not decide verdicts autonomously; a human reviewer stays in charge."}},
+{"@type":"Question","name":"When does access open?","acceptedAnswer":{"@type":"Answer","text":"No date is promised. Access depends on the model passing its evaluation gate; the waitlist hears first, in the order people joined."}},
 {"@type":"Question","name":"Do I need an invite code?","acceptedAnswer":{"@type":"Answer","text":"No. The beta needs an invite code; the Oryx AI waitlist does not. When access opens, the waitlist is invited first."}}
 ]}
 </script>
@@ -302,14 +302,14 @@
       <div>
         <div class="eyebrow">Oryx AI &mdash; Direct access to the model</div>
         <h1 style="margin-top:24px">Meet the model<br>behind the audit</h1>
-        <p class="sub">Oryx AI is direct access to the model that powers Oryx Evidence Audit. Give it a claim and its cited source; it returns a verdict with the evidence shown, so you can judge it yourself. It is experimental and in active development.</p>
+        <p class="sub">Oryx AI is direct access to the model that powers Oryx Evidence Audit. The model (JEV) is an experimental scorer in active development. It has not passed our evaluation gate, so it does not decide verdicts on its own: any future use runs in shadow behind a human review gate, with a person making the final call.</p>
         <div class="hero-cta">
           <a class="btn" href="#waitlist">Join the waitlist &#8599;</a>
           <a class="textlink" href="#difference">How it differs from the beta &#8964;</a>
           <a class="textlink" href="oryx-ai.html">Oryx Evidence Audit &#8599;</a>
         </div>
-        <p style="margin-top:26px;max-width:540px;font-size:16px">Access opens with the next model release. The waitlist hears first.</p>
-        <p style="margin-top:12px;max-width:540px;font-size:16px;color:var(--mut)">Separate from the invite-only beta &middot; No report, no review queue &middot; A verdict with its evidence, straight from the model</p>
+        <p style="margin-top:26px;max-width:540px;font-size:16px">No access date is promised. The waitlist hears first if and when the model passes its gate.</p>
+        <p style="margin-top:12px;max-width:540px;font-size:16px;color:var(--mut)">Separate from the invite-only beta &middot; Experimental scorer &middot; Human review gate stays</p>
       </div>
       <div class="orbit" aria-hidden="true">
         <div class="glow"></div>
@@ -338,11 +338,11 @@
     <div class="sec-head">
       <div class="eyebrow">What this is &mdash; 01</div>
       <h2>The model, direct</h2>
-      <p>The beta is a service with a human in the loop. This page is the model itself.</p>
+      <p>The beta is a service with a human in the loop. This page is the experimental model behind it — a scorer, not a decision-maker.</p>
     </div>
     <div class="cards">
-      <div class="card"><h3>Direct access</h3><p>The model itself, not a report. You ask; it answers with a verdict and the evidence it used.</p></div>
-      <div class="card"><h3>Shown, not asserted</h3><p>Every verdict comes with the evidence it rests on, so you can check the check.</p></div>
+      <div class="card"><h3>Direct access</h3><p>A shadow scorer, not a report and not a verdict. It has not passed our evaluation gate.</p></div>
+      <div class="card"><h3>Shown, not asserted</h3><p>Scores are shown to a human reviewer with the evidence, so the check itself can be checked.</p></div>
       <div class="card"><h3>Experimental</h3><p>The model is in active development. It will be wrong sometimes; that is why the evidence is shown.</p></div>
     </div>
   </div>
@@ -357,7 +357,7 @@
     </div>
     <div class="cards">
       <div class="card"><h3>Oryx Evidence Audit &mdash; the beta</h3><p>A human-reviewed report. You ask a research question; the report is built through six stages with every material claim cited, and a human reviewer approves it before delivery. Invite-only.</p><p><a class="textlink" href="oryx-ai.html">About the beta &#8599;</a></p></div>
-      <div class="card"><h3>Oryx AI &mdash; this page</h3><p>Direct access to the model itself. No report, no review queue: a verdict with its evidence, straight from the model. Waitlist now; access opens with the next model release.</p><p><a class="textlink" href="#waitlist">Join the waitlist &#8599;</a></p></div>
+      <div class="card"><h3>Oryx AI &mdash; this page</h3><p>Experimental shadow scorer behind a human review gate. No autonomous verdicts, no access date promised. Waitlist now; invited first only if the model passes its gate.</p><p><a class="textlink" href="#waitlist">Join the waitlist &#8599;</a></p></div>
     </div>
   </div>
 </section>
@@ -372,7 +372,7 @@
     <div class="steps">
       <div class="step"><div class="small" style="color:var(--gold2)">01</div><div><h3 style="margin-top:0">You give it a claim and its cited source</h3><p>The claim in your words, and the source it is supposed to rest on.</p></div></div>
       <div class="step"><div class="small" style="color:var(--gold2)">02</div><div><h3 style="margin-top:0">It checks the claim against the source</h3><p>It reads the source and tests whether the claim holds, not whether it sounds right.</p></div></div>
-      <div class="step"><div class="small" style="color:var(--gold2)">03</div><div><h3 style="margin-top:0">It returns a verdict with the evidence shown</h3><p>Verified, broken, mismatch or unverifiable — with the evidence beside it, so you can judge it yourself.</p></div></div>
+      <div class="step"><div class="small" style="color:var(--gold2)">03</div><div><h3 style="margin-top:0">It returns a verdict with the evidence shown</h3><p>A score for a human reviewer to weigh — never a final verdict on its own.</p></div></div>
     </div>
   </div>
 </section>
@@ -407,8 +407,8 @@
       <h2>Asked, answered</h2>
     </div>
     <div class="cards">
-      <div class="card"><h3>Is the Oryx AI the same as the beta?</h3><p>No. The beta is Oryx Evidence Audit: a human-reviewed report, invite-only. Oryx AI is direct access to the model itself, with no report and no review queue. Same work, different door.</p></div>
-      <div class="card"><h3>When does access open?</h3><p>With the next model release. The waitlist hears first, in the order people joined.</p></div>
+      <div class="card"><h3>Is the Oryx AI the same as the beta?</h3><p>No. The beta is Oryx Evidence Audit: a human-reviewed report, invite-only. Oryx AI is the experimental scorer behind the audit. It has not passed our evaluation gate and does not decide verdicts autonomously; a human reviewer stays in charge.</p></div>
+      <div class="card"><h3>When does access open?</h3><p>No date is promised. Access depends on the model passing its evaluation gate; the waitlist hears first, in the order people joined.</p></div>
       <div class="card"><h3>Do I need an invite code?</h3><p>No. The beta needs an invite code; the Oryx AI waitlist does not. When access opens, the waitlist is invited first.</p></div>
     </div>
   </div>
