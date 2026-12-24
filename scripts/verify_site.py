@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Lightweight checks for the oryxai.in static site."""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+from urllib.parse import urlparse
+from xml.etree import ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+FORBIDDEN = [
+    "pre-revenue",
+    "Oryx LLM",
+    "unregistered",
+    "proprietorship",
+    "proprietor",
+    ".html.html",
+    "NOT a registered",
+    "not-yet-formally",
+    "PythonAnywhere",
+    "pythonanywhere",
+    "seller kit",
+]
+TEXT_SUFFIXES = {".html", ".xml", ".txt", ".js", ".css", ".md"}
+SKIP_FILES = {"googlec307c27c23dcd4f4.html"}
+NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+
+
+class Report:
+    def __init__(self) -> None:
+        self.passed = 0
+        self.failed = 0
+        self.failures: list[str] = []
+
+    def check(self, ok: bool, label: str) -> None:
+        if ok:
+            self.passed += 1
+        else:
+            self.failed += 1
+            self.failures.append(label)
+            print(f"FAIL  {label}")
+
+
+def iter_text_files() -> list[Path]:
+    files = []
+    for path in ROOT.rglob("*"):
+        if not path.is_file() or ".git" in path.parts:
+            continue
+        if path.suffix.lower() in TEXT_SUFFIXES:
+            files.append(path)
+    return files
+
+
+def local_path_for_url(url: str) -> Path | None:
+    parsed = urlparse(url)
+    if parsed.netloc not in {"oryxai.in", "www.oryxai.in"}:
+        return None
+    path = parsed.path or "/"
+    if path == "/":
+        return ROOT / "index.html"
+    if path.endswith("/"):
+        return ROOT / path.lstrip("/") / "index.html"
+    return ROOT / path.lstrip("/")
+
+
+def expected_canonical(path: Path) -> str | None:
+    rel = path.relative_to(ROOT).as_posix()
+    if rel in SKIP_FILES or rel == "404.html":
+        return None
+    if rel == "index.html":
+        return "https://oryxai.in/"
+    if rel.endswith("/index.html"):
+        return "https://oryxai.in/" + rel[: -len("index.html")]
+    return "https://oryxai.in/" + rel
+
+
+def cites_194_study(text: str) -> bool:
+    return bool(
+        re.search(r"194[- ]citation", text, re.I)
+        or re.search(r"194 citations", text, re.I)
+        or "10.5281/zenodo.23731235" in text
+    )
+
+
+def main() -> int:
+    report = Report()
+    files = iter_text_files()
+
+    for path in files:
+        text = path.read_text(encoding="utf-8", errors="replace")
+        rel = path.relative_to(ROOT).as_posix()
+        for needle in FORBIDDEN:
+            report.check(needle not in text, f"{rel}: forbidden string {needle!r}")
+
+    report.check(not (ROOT / "pilot-tracker.html").exists(), "pilot-tracker.html unpublished")
+    report.check(not (ROOT / "sales-floor.html").exists(), "sales-floor.html unpublished")
+    report.check(
+        not (ROOT / "oryx-ai-beta-report-llm-healthcare-31oct.pdf").exists(),
+        "31 Oct report PDF withdrawn",
+    )
+    report.check(
+        not (ROOT / "oryx-ai-beta-audit-certificate-31oct.pdf").exists(),
+        "31 Oct certificate PDF withdrawn",
+    )
+
+    sitemap_path = ROOT / "sitemap.xml"
+    report.check(sitemap_path.exists(), "sitemap.xml exists")
+    urls: list[str] = []
+    try:
+        tree = ET.parse(sitemap_path)
+        urls = [el.text.strip() for el in tree.findall("sm:url/sm:loc", NS) if el.text]
+        report.check(True, "sitemap.xml parses")
+    except ET.ParseError as exc:
+        report.check(False, f"sitemap.xml parse error: {exc}")
+
+    report.check(len(urls) > 0, "sitemap.xml has URLs")
+    report.check(len(urls) == len(set(urls)), "sitemap.xml URLs are unique")
+    report.check(
+        "https://oryxai.in/pilot-tracker.html" not in urls,
+        "sitemap omits pilot-tracker.html",
+    )
+    report.check(
+        "https://oryxai.in/sales-floor.html" not in urls,
+        "sitemap omits sales-floor.html",
+    )
+
+    for url in urls:
+        local = local_path_for_url(url)
+        report.check(local is not None and local.exists(), f"sitemap URL exists locally: {url}")
+        report.check(".html.html" not in url, f"sitemap URL has no .html.html: {url}")
+
+    html_pages = [
+        p
+        for p in ROOT.rglob("*.html")
+        if ".git" not in p.parts and p.name not in SKIP_FILES
+    ]
+    for path in html_pages:
+        text = path.read_text(encoding="utf-8", errors="replace")
+        rel = path.relative_to(ROOT).as_posix()
+        expected = expected_canonical(path)
+        cans = re.findall(r'rel="canonical"\s+href="([^"]+)"', text)
+        ogs = re.findall(r'property="og:url"\s+content="([^"]+)"', text)
+        if expected:
+            report.check(len(cans) == 1, f"{rel}: exactly one canonical")
+            if cans:
+                report.check(cans[0] == expected, f"{rel}: canonical is {expected}")
+                report.check(".html.html" not in cans[0], f"{rel}: canonical has no .html.html")
+            if ogs:
+                report.check(ogs[0] == (cans[0] if cans else expected), f"{rel}: og:url matches canonical")
+        if cites_194_study(text) and rel != "llms.txt":
+            # The 194-citation tally must keep 17 as title mismatch and 31 as unverifiable.
+            report.check("50" in text and "95" in text, f"{rel}: cites 50 verified and 95 broken")
+            transposed = bool(
+                re.search(r"17\s+unverifiable", text, re.I)
+                or re.search(r"31\s+title", text, re.I)
+                or re.search(r"31\s+mismatch", text, re.I)
+            )
+            report.check(not transposed, f"{rel}: 17/31 figures are not transposed")
+            if re.search(r"50 verified|Verified 50|50 citations verified", text, re.I):
+                report.check("95" in text, f"{rel}: 95 broken accompanies 50 verified")
+                report.check(re.search(r"\b17\b", text) is not None, f"{rel}: 17 present with 194 tally")
+                report.check(re.search(r"\b31\b", text) is not None, f"{rel}: 31 present with 194 tally")
+
+    index = (ROOT / "index.html").read_text(encoding="utf-8")
+    report.check('href="free-check.html"' in index, "homepage links to free-check.html")
+    report.check("Free 5-citation check" in index, "homepage names the free 5-citation check")
+    report.check(
+        "50 verified / 95 broken / 17 title mismatch / 31 unverifiable / 1 no URL" in index,
+        "homepage proof strip uses exact 50/95/17/31/1 figures",
+    )
+    report.check("https://doi.org/10.5281/zenodo.23731235" in index, "homepage proof strip links the DOI")
+    report.check("₹7,500" in index and "$150" in index, "homepage shows public pilot pricing")
+    report.check("oryx-ai-sample-report.html" in index, "homepage links the sample report")
+    report.check("audit-194-citations.html" in index, "homepage links the 194-citation audit")
+    report.check((ROOT / "scripts" / "verify_site.py").exists(), "verify_site.py is present")
+    report.check((ROOT / "assets" / "site-enhance.css").exists(), "site-enhance.css is present")
+
+    print(f"PASS {report.passed}")
+    print(f"FAIL {report.failed}")
+    if report.failures:
+        print("Failed checks:")
+        for item in report.failures:
+            print(f"  - {item}")
+        return 1
+    print("All checks passed.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
