@@ -242,6 +242,41 @@ def main() -> int:
         "closest('a')" in enhance_js or 'closest("a")' in enhance_js,
         "mobile menu closes when a navigation link is clicked",
     )
+    # QA fix 25 Dec 2026: header clipping / 375px CTA / breadcrumb space
+    report.check(
+        'body:has(> nav[aria-label="Breadcrumb"]) main .hero { padding-top: 44px; }' in enhance_css,
+        "breadcrumb pages do not duplicate the hero header offset",
+    )
+    report.check(
+        "header.site .brand small { font-size: 8px; letter-spacing: .16em; }" in enhance_css,
+        "375px header brand shrinks instead of clipping the CTA",
+    )
+    report.check(
+        ".hero-cta .btn, .hero-cta .textlink" in enhance_css
+        and "width: 100%; margin: 0 !important;" in enhance_css,
+        "mobile hero CTAs are full-width with no side margin overflow",
+    )
+    # QA copy: free-check button opens a draft, it does not send
+    free_check = (ROOT / "free-check.html").read_text(encoding="utf-8")
+    report.check("Open draft in my email app" in free_check, "free-check button opens a draft")
+    report.check("Send via my email app" not in free_check, "free-check button does not imply sending")
+    report.check(
+        "Nothing is sent until you review that draft" in free_check,
+        "free-check states nothing sends until the user sends the draft",
+    )
+    # QA copy: beta-access has no sign-in form on the page
+    beta = (ROOT / "beta-access.html").read_text(encoding="utf-8")
+    report.check("sign in below" not in beta, "beta-access does not point to a nonexistent sign-in below")
+    report.check("free-check.html" in beta, "beta-access points no-code visitors to the free check")
+    # QA metadata: free service first, invite-only beta second
+    report.check(
+        '<meta name="description" content="Free 5-citation check' in index,
+        "homepage metadata leads with the free check, not invite-only",
+    )
+    report.check(
+        "free 5-citation check from Oryx Evidence Audit" in oryx_ai,
+        "oryx-ai metadata leads with the free check, not invite-only",
+    )
     report.check((ROOT / "scripts" / "verify_site.py").exists(), "verify_site.py is present")
     report.check((ROOT / "assets" / "site-enhance.css").exists(), "site-enhance.css is present")
 

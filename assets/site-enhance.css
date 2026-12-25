@@ -163,3 +163,84 @@ footer .foot-grid a[href^="mailto:"] { display: flex !important; }
   footer .foot-grid { grid-template-columns: 1fr !important; gap: 32px; }
   footer .foot-grid a { width: 100%; }
 }
+
+/* QA FIX 25 Dec 2026 — header clipping, 375px CTA overflow,
+   hero/breadcrumb duplicate space (Dot QA: 28/70 header clips).
+   Root cause: at <=1250px the header row is brand (nowrap) + Menu
+   toggle + CTA with 24px gaps; at 375px that row is wider than the
+   wrap, so the CTA clipped off-screen. Shrink brand/toggle/CTA and
+   gaps progressively instead of letting the row overflow. */
+header.site .nav-in { width: 100%; box-sizing: border-box; }
+header.site .brand { flex: 0 1 auto; min-width: 0; }
+header.site .brand span { min-width: 0; }
+header.site .brand svg { flex: 0 0 auto; }
+header.site .nav-toggle, header.site .nav-in .btn { flex: 0 0 auto; }
+@media (min-width: 1251px) and (max-width: 1400px) {
+  /* 9-link headers (home / Evidence Audit / pilot) stay on one row */
+  header.site .nav-in { gap: 16px; }
+  header.site .brand { font-size: 17px; }
+  header.site .nav-links { gap: 10px; }
+  header.site .nav-links a { font-size: 10.5px; letter-spacing: .06em; }
+  header.site .nav-in .btn { padding: 11px 13px; }
+}
+@media (max-width: 1250px) {
+  header.site .nav-in { gap: 16px; }
+}
+@media (max-width: 640px) {
+  header.site .masthead .wrap, header.site .strip .wrap {
+    padding-left: 16px; padding-right: 16px;
+  }
+  header.site .nav-in { gap: 10px; }
+  header.site .brand { font-size: 16px; gap: 8px; letter-spacing: .03em; }
+  header.site .brand svg { width: 26px; height: 26px; }
+  header.site .brand small { letter-spacing: .2em; }
+  header.site .nav-toggle { padding: 9px 11px; font-size: 11px; letter-spacing: .1em; }
+  header.site .nav-in .btn { padding: 9px 11px; font-size: 11px; letter-spacing: .07em; }
+  /* 375px CTA overflow: buttons wrap their label and never exceed
+     the column; hero CTAs go full-width with no side margins. */
+  main .btn {
+    max-width: 100%; white-space: normal; overflow-wrap: break-word;
+    letter-spacing: .08em; text-align: center;
+  }
+  .hero-cta { gap: 12px; }
+  .hero-cta .btn, .hero-cta .textlink {
+    width: 100%; margin: 0 !important;
+    justify-content: center; text-align: center;
+  }
+}
+@media (max-width: 430px) {
+  header.site .masthead .wrap, header.site .strip .wrap {
+    padding-left: 12px; padding-right: 12px;
+  }
+  header.site .nav-in { gap: 8px; }
+  header.site .brand { font-size: 14px; gap: 7px; }
+  header.site .brand svg { width: 24px; height: 24px; }
+  header.site .brand small { font-size: 8px; letter-spacing: .16em; }
+  header.site .nav-toggle { padding: 8px 9px; font-size: 10px; }
+  header.site .nav-in .btn { padding: 8px 9px; font-size: 10px; letter-spacing: .05em; }
+  /* Utility strip: location + email cannot both fit at 375px */
+  .strip-in { justify-content: flex-start; }
+  .strip-in span:last-child { display: none; }
+  main .btn { padding-left: 16px; padding-right: 16px; }
+  .cta .btn { width: 100%; margin: 6px 0 !important; justify-content: center; }
+}
+@media (max-width: 360px) {
+  header.site .brand { font-size: 13px; }
+  header.site .brand small { letter-spacing: .12em; }
+  header.site .nav-toggle { padding: 8px 7px; }
+  header.site .nav-in .btn { padding: 8px 7px; }
+}
+/* Breadcrumb pages already clear the fixed header with the
+   breadcrumb's 118px top padding; the hero/main offset on top of
+   that duplicated ~110px of empty space. Keep one offset only. */
+body:has(> nav[aria-label="Breadcrumb"]) main .hero { padding-top: 44px; }
+body:has(> nav[aria-label="Breadcrumb"]) main:not(:has(> .hero)) { padding-top: 36px; }
+body:has(> nav[aria-label="Breadcrumb"]) main:has(> section:first-child) { padding-top: 0; }
+body:has(> nav[aria-label="Breadcrumb"]) main > section:first-child { padding-top: 44px !important; }
+nav[aria-label="Breadcrumb"] { overflow-wrap: break-word; }
+@media (max-width: 640px) {
+  body:has(> nav[aria-label="Breadcrumb"]) main .hero { padding-top: 36px; }
+  body:has(> nav[aria-label="Breadcrumb"]) main:not(:has(> .hero)) { padding-top: 28px; }
+  body:has(> nav[aria-label="Breadcrumb"]) main:has(> section:first-child) { padding-top: 0; }
+  body:has(> nav[aria-label="Breadcrumb"]) main > section:first-child { padding-top: 36px !important; }
+}
