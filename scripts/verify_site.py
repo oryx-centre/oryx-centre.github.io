@@ -171,16 +171,8 @@ def main() -> int:
         "homepage proof strip uses exact 50/95/17/31/1 figures",
     )
     report.check("https://doi.org/10.5281/zenodo.23731235" in index, "homepage proof strip links the DOI")
-    report.check(
-        'href="evidence-audit-india.html"' in index,
-        "homepage links to India geo-split pricing",
-    )
-    report.check(
-        'href="evidence-audit-abroad.html"' in index,
-        "homepage links to Outside India geo-split pricing",
-    )
     report.check("₹7,500" not in index and "$150" not in index, "homepage omits geo-split pilot prices")
-    report.check("Human review gate" in index and "Riya Nalwa" in index, "homepage keeps the human review gate")
+    report.check("sole reviewer" not in index and "Pilot pricing is geo-split" not in index, "homepage omits removed gate/pricing lines (25 Dec)")
     report.check("oryx-ai-sample-report.html" in index, "homepage links the sample report")
     report.check("audit-194-citations.html" in index, "homepage links the 194-citation audit")
 
