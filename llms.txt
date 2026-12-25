@@ -22,9 +22,9 @@
 - [Verified beta report: LLMs in healthcare, 2023-2026](https://oryxai.in/oryx-ai-beta-report-31oct.html): Public-beta verification run, 31 Oct 2026 — 7 sources, 7/7 verified, human-reviewed before publication. A beta run, not a client delivery.
 - [Evidence Audit and Vendor-Claim Verification (India)](https://oryxai.in/evidence-audit-india.html): Claim-by-claim audit of AI-generated reports and vendor claims packs for clients in India, payable only if the report passes criteria agreed in writing beforehand.
 - [Evidence Audit and Vendor-Claim Verification (international)](https://oryxai.in/evidence-audit-abroad.html): The same audit service for clients outside India, on the same payable-only-if-it-passes terms.
+- [Free 5-citation check](https://oryxai.in/free-check.html): Send up to 5 citations; Oryx Evidence Audit checks each one against its source and returns a verdict within 5 working days. Free, no card, no account.
 - [Start a pilot](https://oryxai.in/start-a-pilot.html): Start a pilot report with Oryx Evidence Audit: one auditable research report, ₹7,500 in India and $150 abroad, payable only if it passes criteria agreed in writing.
-- [Sales floor](https://oryxai.in/sales-floor.html): Roster of the Oryx Evidence Audit sales-agent desks, drafting and monitoring only. No desk sends, signs, changes a price, spends, or makes a public claim on its own.
-- [Privacy policy](https://oryxai.in/privacy-policy.html): What this site collects (nothing on its own), how email enquiries are handled, and how to opt out of outreach.
+- [Privacy policy](https://oryxai.in/privacy-policy.html): How this site handles analytics, fonts, email enquiries, the free 5-citation check, draft audits, and the optional one-pager list.
 - [Terms of service](https://oryxai.in/terms.html): Terms for Oryx Evidence Audit pilot engagements, including acceptance and pay-only-if-it-passes payment.
 - [Refund policy](https://oryxai.in/refund-policy.html): No payment is taken before acceptance, so an unaccepted report has nothing to refund.
 

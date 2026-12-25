@@ -204,8 +204,8 @@
       '<li>One report, against criteria agreed with you upfront.</li>' +
       '<li><b>Pay only if it passes.</b> If it does not meet the agreed criteria, you pay nothing.</li>' +
       '<li>You have five working days to accept or decline it.</li>' +
-      '<li>Pricing is agreed per pilot — no public price list yet.</li>' +
-      '<li>Pilot engagements are currently contracted through Riya Nalwa\'s Udyam-registered proprietorship.</li></ul>' +
+      '<li>Pilot pricing is ₹7,500 in India and $150 abroad, payable only on acceptance.</li>' +
+      '<li>Oryx is a Udyam-registered micro enterprise (UDYAM-UP-56-0189301).</li></ul>' +
       '<p>For pharma, automobile, hospitality, and college/institute research teams.</p>');
     chips([{ label: 'Request a pilot', action: showForm }]);
     showMenu();
