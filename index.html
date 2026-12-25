@@ -298,6 +298,21 @@
     .js .rv{opacity:1;transform:none}
     .progress{display:none}
   }
+
+  /* LAYOUT FIX 25 Dec 2026 — fixed header offset, uncrowded nav */
+  body{padding-top:110px}
+  .nav-in{gap:24px}
+  .brand{font-size:19px;flex-shrink:0}
+  .nav-links{gap:14px;flex-wrap:nowrap;min-width:0}
+  .nav-links a{font-size:11px;letter-spacing:.08em}
+  .nav-in .btn{padding:12px 16px;font-size:11px}
+  .christmas-banner{background:#0A2240;color:#fff;padding:36px 0}
+  .christmas-in{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+  .christmas-in img{width:180px;max-width:60vw;height:auto;border-radius:12px;display:block}
+  .christmas-in p{margin:0;font-size:20px;line-height:1.5;max-width:560px}
+  .hero{padding:56px 0 48px}
+  @media(max-width:1250px){.nav-links{display:none}}
+  @media(max-width:640px){body{padding-top:104px}.nav-in{height:68px}.christmas-banner{padding:28px 0}.christmas-in{flex-direction:column;align-items:flex-start}.christmas-in img{width:140px}.christmas-in p{font-size:18px}.hero{padding:40px 0 40px}.wrap{padding:0 20px}}
 </style>
 <link rel="stylesheet" href="/assets/site-enhance.css">
 </head>
@@ -339,10 +354,10 @@
 </header>
 
 <main id="main">
-<section aria-label="Christmas wish" style="background:#0A2240;color:#fff;padding:28px 0">
-  <div class="wrap" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
-    <img src="christmas-wish-25dec.webp" alt="Merry Christmas. Wishing you peace, health and new beginnings. — Amartya Kumar, Oryx Centre for Strategic Futures" width="1408" height="1760" style="width:180px;max-width:60vw;height:auto;border-radius:12px;display:block">
-    <p style="margin:0;font-size:20px;line-height:1.5;max-width:560px">Merry Christmas. Wishing you peace, health and new beginnings. — Amartya Kumar, Oryx Centre for Strategic Futures</p>
+<section class="christmas-banner" aria-label="Christmas wish">
+  <div class="wrap christmas-in">
+    <img src="christmas-wish-25dec.webp" alt="Merry Christmas. Wishing you peace, health and new beginnings. — Amartya Kumar, Oryx Centre for Strategic Futures" width="1408" height="1760">
+    <p>Merry Christmas. Wishing you peace, health and new beginnings. — Amartya Kumar, Oryx Centre for Strategic Futures</p>
   </div>
 </section>
   
