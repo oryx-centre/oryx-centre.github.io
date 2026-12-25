@@ -2,6 +2,7 @@
 """Lightweight checks for the oryxai.in static site."""
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -170,9 +171,85 @@ def main() -> int:
         "homepage proof strip uses exact 50/95/17/31/1 figures",
     )
     report.check("https://doi.org/10.5281/zenodo.23731235" in index, "homepage proof strip links the DOI")
-    report.check("₹7,500" in index and "$150" in index, "homepage shows public pilot pricing")
+    report.check(
+        'href="evidence-audit-india.html"' in index,
+        "homepage links to India geo-split pricing",
+    )
+    report.check(
+        'href="evidence-audit-abroad.html"' in index,
+        "homepage links to Outside India geo-split pricing",
+    )
+    report.check("₹7,500" not in index and "$150" not in index, "homepage omits geo-split pilot prices")
+    report.check("Human review gate" in index and "Riya Nalwa" in index, "homepage keeps the human review gate")
     report.check("oryx-ai-sample-report.html" in index, "homepage links the sample report")
     report.check("audit-194-citations.html" in index, "homepage links the 194-citation audit")
+
+    india = (ROOT / "evidence-audit-india.html").read_text(encoding="utf-8")
+    abroad = (ROOT / "evidence-audit-abroad.html").read_text(encoding="utf-8")
+    report.check("₹7,500" in india, "India geo-split page shows ₹7,500")
+    report.check("$150" in abroad, "Outside India geo-split page shows $150")
+    report.check(
+        "payable on acceptance" in india.lower(),
+        "India geo-split page states payable on acceptance",
+    )
+    report.check(
+        "payable on acceptance" in abroad.lower(),
+        "Outside India geo-split page states payable on acceptance",
+    )
+
+    press = (ROOT / "press.html").read_text(encoding="utf-8")
+    report.check(re.search(r"<h1[\s>]", press) is not None, "press.html has a clean h1")
+
+    seo_pages = [
+        "evidence-audit-india.html",
+        "evidence-audit-abroad.html",
+        "oryx-ai-beta-report-llm-healthcare-31oct.html",
+        "oryx-ai-beta-audit-certificate-31oct.html",
+    ]
+    for rel in seo_pages:
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        report.check(
+            re.search(r'<meta\s+name="description"\s+content="[^"]+"', text) is not None,
+            f"{rel}: has meta description",
+        )
+        blocks = re.findall(
+            r'<script type="application/ld\+json">\s*(.*?)\s*</script>',
+            text,
+            re.S,
+        )
+        report.check(len(blocks) >= 1, f"{rel}: has JSON-LD")
+        valid_ld = False
+        for block in blocks:
+            try:
+                data = json.loads(block)
+            except ValueError:
+                continue
+            if isinstance(data, dict) and data.get("@context") and data.get("@type"):
+                valid_ld = True
+                break
+        report.check(valid_ld, f"{rel}: JSON-LD is valid structured data")
+
+    oryx_ai = (ROOT / "oryx-ai.html").read_text(encoding="utf-8")
+    hero = re.search(r'<div class="hero-cta">(.*?)</div>', oryx_ai, re.S)
+    hero_html = hero.group(1) if hero else ""
+    report.check(
+        'href="free-check.html"' in hero_html and "Free 5-citation check" in hero_html,
+        "oryx-ai.html hero features the free 5-citation check",
+    )
+    report.check(
+        "Request a draft audit" in hero_html,
+        "oryx-ai.html hero keeps the audit request CTA",
+    )
+
+    enhance_js = (ROOT / "assets" / "site-enhance.js").read_text(encoding="utf-8")
+    enhance_css = (ROOT / "assets" / "site-enhance.css").read_text(encoding="utf-8")
+    report.check("Escape" in enhance_js, "mobile menu closes on Escape")
+    report.check("btn.focus()" in enhance_js, "mobile menu returns focus to the toggle")
+    report.check("nav-open" in enhance_js and "nav-open" in enhance_css, "mobile menu locks background scroll")
+    report.check(
+        "closest('a')" in enhance_js or 'closest("a")' in enhance_js,
+        "mobile menu closes when a navigation link is clicked",
+    )
     report.check((ROOT / "scripts" / "verify_site.py").exists(), "verify_site.py is present")
     report.check((ROOT / "assets" / "site-enhance.css").exists(), "site-enhance.css is present")
 

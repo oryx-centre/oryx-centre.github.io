@@ -41,7 +41,7 @@ table { max-width: 100%; }
     display: flex !important;
     flex-direction: column;
     position: absolute;
-    top: 110px;
+    top: 100%;
     left: 0;
     right: 0;
     background: #FAF8F2;
@@ -50,8 +50,31 @@ table { max-width: 100%; }
     gap: 8px;
     z-index: 80;
     box-shadow: 0 16px 32px -20px rgba(10,34,64,.35);
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
   }
   header.site .nav-in { position: relative; }
+  header.site .brand { min-width: 0; }
+  header.site .brand span { white-space: nowrap; }
+}
+@media (max-width: 430px) {
+  header.site .brand { font-size: 15px; letter-spacing: .04em; gap: 8px; }
+  header.site .brand small { letter-spacing: .18em; }
+  header.site .nav-toggle { padding: 10px 10px; }
+  header.site .nav-in .btn { padding: 10px 10px; font-size: 11px; }
+}
+html.nav-open,
+body.nav-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+body.nav-open {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100%;
 }
 @media (max-width: 430px) {
   .wrap { padding-left: 16px !important; padding-right: 16px !important; }
