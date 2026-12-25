@@ -21,27 +21,62 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{background:#0A2240;color:#fff;font-family:'Public Sans',Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:760px;margin:0 auto;padding:96px 32px}
+  body{background:#FAF8F2;color:#122033;font-family:'Public Sans',Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .plain-main .wrap{max-width:760px;margin:0 auto;padding:0}
   .rule{width:72px;height:3px;background:#C9A227;margin-bottom:28px}
-  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#C9A227}
-  h1{font-family:Georgia,'Times New Roman',serif;font-size:52px;line-height:1.1;margin-top:22px}
-  p{margin-top:20px;font-size:17px;color:#B0BCCD;max-width:560px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#6B5208}
+  h1{font-family:Georgia,'Times New Roman',serif;font-size:52px;line-height:1.1;margin-top:22px;color:#0A2240}
+  .plain-main p{margin-top:20px;font-size:17px;color:#3E4C63;max-width:560px}
   .links{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
-  a.btn{display:inline-block;background:#C9A227;color:#0A2240;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:14px 22px}
-  a.text{color:#fff;text-decoration:underline;text-underline-offset:4px;padding:14px 6px;font-size:15px}
-  .foot{margin-top:64px;font-size:13px;color:#7E8CA3}
-  @media(max-width:600px){.wrap{padding:64px 20px}h1{font-size:36px}}
+  a.btn{display:inline-flex;align-items:center;justify-content:center;background:#0A2240;color:#fff;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:14px 22px;min-height:44px}
+  a.btn.gold{background:#C9A227;color:#0A2240;border-color:#C9A227}
+  a.text{color:#0A2240;text-decoration:underline;text-underline-offset:4px;padding:14px 6px;font-size:15px}
+  .foot{margin-top:64px;font-size:13px;color:#3E4C63}
+  @media(max-width:600px){h1{font-size:36px}}
 </style>
 <link rel="stylesheet" href="/assets/site-enhance.css">
 </head>
-<body>
+<body class="plain-page">
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="strip">
+    <div class="wrap strip-in">
+      <span>Noida, India &middot; Est. 2026</span>
+      <span><a href="mailto:amartya@oryxai.in">amartya@oryxai.in</a></span>
+    </div>
+  </div>
+  <div class="masthead">
+    <div class="wrap nav-in">
+      <a class="brand" href="index.html" aria-label="Oryx Centre for Strategic Futures">
+        <svg width="30" height="30" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <circle cx="13" cy="13" r="3.2" fill="#C9A227"/>
+          <ellipse cx="13" cy="13" rx="11" ry="4.6" stroke="#0A2240" stroke-width="1.3" transform="rotate(-24 13 13)"/>
+          <ellipse cx="13" cy="13" rx="11" ry="4.6" stroke="#C9A227" stroke-width="1" opacity=".8" transform="rotate(38 13 13)"/>
+        </svg>
+        <span>ORYX CENTRE<small>Strategic Futures</small></span>
+      </a>
+      <nav class="nav-links" id="primary-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="oryx-ai.html">Evidence Audit</a>
+        <a href="trust.html">Trust</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="guides.html">Guides</a>
+        <a href="free-check.html">Free check</a>
+              <a href="press.html">Press</a>
+      </nav>
+      <a class="btn gold" href="free-check.html">Free check</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="plain-main">
 <div class="wrap">
   <div class="rule"></div>
   <div class="eyebrow">Oryx Centre for Strategic Futures</div>
   <h1>This page doesn&rsquo;t exist</h1>
   <p>The link you followed may be outdated, or the page may have moved. The Centre&rsquo;s research, working papers and Oryx Evidence Audit service are all one step away.</p>
   <div class="links">
+    <a class="btn gold" href="/free-check.html">Free 5-citation check</a>
     <a class="btn" href="/">Back to the homepage &#8599;</a>
     <a class="btn" href="/oryx-ai.html">Explore Oryx Evidence Audit &#8599;</a>
     <a class="text" href="/oryx-ai.html#demo">Try a guided demo &#8599;</a>
@@ -49,6 +84,43 @@
   </div>
   <div class="foot">Noida, India &middot; Est. 2026 &middot; Auditable intelligence, human direction.</div>
 </div>
-<script defer src="/assets/site-enhance.js"></script>
+<section class="convert-band" aria-labelledby="free-check-front-door">
+  <div class="wrap convert-inner">
+    <div>
+      <div class="eyebrow">Start here</div>
+      <h2 id="free-check-front-door">Free 5-citation check</h2>
+      <p>Send up to five citations from your own material. Oryx Evidence Audit checks each one against its source and returns the verdict with the evidence. The check is free: no card, no account. A human reviews every result before it is sent. A full pilot report is a separate paid engagement: ₹7,500 in India or $150 abroad, payable on acceptance.</p>
+    </div>
+    <div class="convert-actions">
+      <a class="btn gold" href="free-check.html">Start the free 5-citation check</a>
+      <a class="btn ghost" href="pricing.html">Compare free check and pilot</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>Oryx Centre for Strategic Futures</h2>
+        <p>Independent research initiative working on AI governance, geopolitics, emerging technologies and strategic foresight, from the Global South.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <a href="free-check.html">Free 5-citation check</a>
+        <a href="oryx-ai.html">Evidence Audit</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="trust.html">Trust</a>
+        <a href="guides.html">Guides</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <a href="mailto:amartya@oryxai.in">amartya@oryxai.in</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script defer src="assets/site-enhance.js"></script>
 </body>
 </html>
