@@ -14,7 +14,7 @@
   header.insertBefore(btn, nav);
 
   var lockedScrollY = 0;
-  var mobileQuery = window.matchMedia('(max-width: 1150px)');
+  var mobileQuery = window.matchMedia('(max-width: 1250px)');
 
   function isOpen() {
     return nav.classList.contains('is-open');
