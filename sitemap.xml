@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://oryxai.in/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
-<url><loc>https://oryxai.in/oryx-ai.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+<url><loc>https://oryxai.in/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+<url><loc>https://oryxai.in/oryx-ai.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
 <url><loc>https://oryxai.in/oryx-ai-model.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
 <url><loc>https://oryxai.in/start-a-pilot.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
 <url><loc>https://oryxai.in/press.html</loc><lastmod>2026-11-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -34,12 +34,12 @@
 <url><loc>https://oryxai.in/how-to-check-ai-generated-legal-citations.html</loc><lastmod>2026-11-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://oryxai.in/ai-safety-audit-checklist.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://oryxai.in/ai-security-review-checklist.html</loc><lastmod>2026-11-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://oryxai.in/guides.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://oryxai.in/guides.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://oryxai.in/eu-ai-act-high-risk-ai-systems-requirements.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://oryxai.in/how-to-evaluate-ai-guardrails.html</loc><lastmod>2026-11-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://oryxai.in/nist-ai-risk-management-framework-explained.html</loc><lastmod>2026-11-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://oryxai.in/trust.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://oryxai.in/pricing.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://oryxai.in/trust.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://oryxai.in/pricing.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://oryxai.in/method.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://oryxai.in/audit-194-citations.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://oryxai.in/changelog.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -102,4 +102,17 @@
 <url><loc>https://oryxai.in/how-lawyers-can-check-the-other-sides-ai-generated-citations-before-trial.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://oryxai.in/how-general-counsel-can-verify-ai-generated-legal-research.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://oryxai.in/how-co-authors-can-check-every-reference-before-submission.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://oryxai.in/how-procurement-teams-can-verify-an-ai-vendors-claims-for-the-exact-product-and-plan.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://oryxai.in/how-to-verify-a-geo-agencys-ai-visibility-claims-before-you-sign.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://oryxai.in/how-board-members-can-check-ai-drafted-board-papers.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://oryxai.in/how-product-teams-can-check-ai-generated-user-research-summaries.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://oryxai.in/how-sustainability-teams-can-check-ai-drafted-report-claims.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://oryxai.in/how-research-ethics-committees-can-check-ai-assisted-research-protocols.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://oryxai.in/how-research-integrity-offices-can-check-claim-support-not-just-citation-existence.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://oryxai.in/how-clinical-guideline-committees-can-check-ai-drafted-evidence-summaries.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://oryxai.in/how-hotel-teams-can-check-ai-drafted-market-and-competitor-research.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://oryxai.in/why-a-citation-that-exists-can-still-fail-the-check.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://oryxai.in/why-real-dois-can-still-be-the-wrong-evidence.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://oryxai.in/how-accreditation-teams-can-check-ai-drafted-self-study-evidence.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://oryxai.in/how-standards-committees-can-check-ai-drafted-normative-references.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
